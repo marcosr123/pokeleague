@@ -1,0 +1,17 @@
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: pokeleague-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pokeleague
+      POSTGRES_PASSWORD: pokeleague_dev
+      POSTGRES_DB: pokeleague
+    ports:
+      - "5432:5432"
+    volumes:
+      - pokeleague_data:/var/lib/postgresql
+
+volumes:
+  pokeleague_data:
