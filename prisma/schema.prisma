@@ -1,0 +1,126 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../apps/api/src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PlatformRole {
+  PLATFORM_ADMIN
+}
+
+enum StoreRole {
+  STORE_OWNER
+  STORE_ORGANIZER
+  STORE_FINANCE
+  STORE_JUDGE
+}
+
+enum TournamentStatus {
+  DRAFT
+  PUBLISHED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum RegistrationStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  platformRole PlatformRole?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  player           Player?
+  storeMemberships StoreMember[]
+}
+
+model Player {
+  id        String   @id @default(uuid())
+  userId    String   @unique
+  firstName String
+  lastName  String
+  birthYear Int
+  playId    String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+  registrations TournamentRegistration[]
+}
+
+model Store {
+  id          String        @id @default(uuid())
+  name        String
+  slug        String        @unique
+  description String?
+  createdAt   DateTime      @default(now())
+  members     StoreMember[]
+  tournaments Tournament[]
+}
+
+model StoreMember {
+  id        String    @id @default(uuid())
+  storeId   String
+  userId    String
+  role      StoreRole
+  createdAt DateTime  @default(now())
+
+  store Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([storeId, userId])
+  @@index([userId])
+}
+
+model Tournament {
+  id              String           @id @default(uuid())
+  storeId         String
+  name            String
+  description     String?
+  startsAt        DateTime
+  maxParticipants Int
+  entryFeeCents   Int
+  format          String
+  status          TournamentStatus @default(DRAFT)
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  store         Store                   @relation(fields: [storeId], references: [id])
+  registrations TournamentRegistration[]
+
+  @@index([storeId, status, startsAt])
+}
+
+model TournamentRegistration {
+  id                   String             @id @default(uuid())
+  tournamentId         String
+  playerId             String
+  status               RegistrationStatus
+  entryFeeCents        Int
+  reservationExpiresAt DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+  player     Player     @relation(fields: [playerId], references: [id])
+
+  @@index([tournamentId, playerId, status])
+  @@index([status, reservationExpiresAt])
+}
