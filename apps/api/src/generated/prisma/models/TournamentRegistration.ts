@@ -27,10 +27,12 @@ export type AggregateTournamentRegistration = {
 }
 
 export type TournamentRegistrationAvgAggregateOutputType = {
+  birthYearSnapshot: number | null
   entryFeeCents: number | null
 }
 
 export type TournamentRegistrationSumAggregateOutputType = {
+  birthYearSnapshot: number | null
   entryFeeCents: number | null
 }
 
@@ -38,9 +40,14 @@ export type TournamentRegistrationMinAggregateOutputType = {
   id: string | null
   tournamentId: string | null
   playerId: string | null
+  firstNameSnapshot: string | null
+  lastNameSnapshot: string | null
+  birthYearSnapshot: number | null
+  playIdSnapshot: string | null
   status: $Enums.RegistrationStatus | null
   entryFeeCents: number | null
   reservationExpiresAt: Date | null
+  paymentDeadline: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -49,9 +56,14 @@ export type TournamentRegistrationMaxAggregateOutputType = {
   id: string | null
   tournamentId: string | null
   playerId: string | null
+  firstNameSnapshot: string | null
+  lastNameSnapshot: string | null
+  birthYearSnapshot: number | null
+  playIdSnapshot: string | null
   status: $Enums.RegistrationStatus | null
   entryFeeCents: number | null
   reservationExpiresAt: Date | null
+  paymentDeadline: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,9 +72,14 @@ export type TournamentRegistrationCountAggregateOutputType = {
   id: number
   tournamentId: number
   playerId: number
+  firstNameSnapshot: number
+  lastNameSnapshot: number
+  birthYearSnapshot: number
+  playIdSnapshot: number
   status: number
   entryFeeCents: number
   reservationExpiresAt: number
+  paymentDeadline: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -70,10 +87,12 @@ export type TournamentRegistrationCountAggregateOutputType = {
 
 
 export type TournamentRegistrationAvgAggregateInputType = {
+  birthYearSnapshot?: true
   entryFeeCents?: true
 }
 
 export type TournamentRegistrationSumAggregateInputType = {
+  birthYearSnapshot?: true
   entryFeeCents?: true
 }
 
@@ -81,9 +100,14 @@ export type TournamentRegistrationMinAggregateInputType = {
   id?: true
   tournamentId?: true
   playerId?: true
+  firstNameSnapshot?: true
+  lastNameSnapshot?: true
+  birthYearSnapshot?: true
+  playIdSnapshot?: true
   status?: true
   entryFeeCents?: true
   reservationExpiresAt?: true
+  paymentDeadline?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,9 +116,14 @@ export type TournamentRegistrationMaxAggregateInputType = {
   id?: true
   tournamentId?: true
   playerId?: true
+  firstNameSnapshot?: true
+  lastNameSnapshot?: true
+  birthYearSnapshot?: true
+  playIdSnapshot?: true
   status?: true
   entryFeeCents?: true
   reservationExpiresAt?: true
+  paymentDeadline?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -103,9 +132,14 @@ export type TournamentRegistrationCountAggregateInputType = {
   id?: true
   tournamentId?: true
   playerId?: true
+  firstNameSnapshot?: true
+  lastNameSnapshot?: true
+  birthYearSnapshot?: true
+  playIdSnapshot?: true
   status?: true
   entryFeeCents?: true
   reservationExpiresAt?: true
+  paymentDeadline?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -201,9 +235,14 @@ export type TournamentRegistrationGroupByOutputType = {
   id: string
   tournamentId: string
   playerId: string
+  firstNameSnapshot: string | null
+  lastNameSnapshot: string | null
+  birthYearSnapshot: number | null
+  playIdSnapshot: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt: Date | null
+  paymentDeadline: Date | null
   createdAt: Date
   updatedAt: Date
   _count: TournamentRegistrationCountAggregateOutputType | null
@@ -235,51 +274,78 @@ export type TournamentRegistrationWhereInput = {
   id?: Prisma.StringFilter<"TournamentRegistration"> | string
   tournamentId?: Prisma.StringFilter<"TournamentRegistration"> | string
   playerId?: Prisma.StringFilter<"TournamentRegistration"> | string
+  firstNameSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
+  lastNameSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
+  birthYearSnapshot?: Prisma.IntNullableFilter<"TournamentRegistration"> | number | null
+  playIdSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
   status?: Prisma.EnumRegistrationStatusFilter<"TournamentRegistration"> | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFilter<"TournamentRegistration"> | number
   reservationExpiresAt?: Prisma.DateTimeNullableFilter<"TournamentRegistration"> | Date | string | null
+  paymentDeadline?: Prisma.DateTimeNullableFilter<"TournamentRegistration"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TournamentRegistration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TournamentRegistration"> | Date | string
   tournament?: Prisma.XOR<Prisma.TournamentScalarRelationFilter, Prisma.TournamentWhereInput>
   player?: Prisma.XOR<Prisma.PlayerScalarRelationFilter, Prisma.PlayerWhereInput>
+  payments?: Prisma.PaymentListRelationFilter
+  deckList?: Prisma.XOR<Prisma.DeckListNullableScalarRelationFilter, Prisma.DeckListWhereInput> | null
 }
 
 export type TournamentRegistrationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tournamentId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  firstNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthYearSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  playIdSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   reservationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tournament?: Prisma.TournamentOrderByWithRelationInput
   player?: Prisma.PlayerOrderByWithRelationInput
+  payments?: Prisma.PaymentOrderByRelationAggregateInput
+  deckList?: Prisma.DeckListOrderByWithRelationInput
 }
 
 export type TournamentRegistrationWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  tournamentId_playerId?: Prisma.TournamentRegistrationTournamentIdPlayerIdCompoundUniqueInput
   AND?: Prisma.TournamentRegistrationWhereInput | Prisma.TournamentRegistrationWhereInput[]
   OR?: Prisma.TournamentRegistrationWhereInput[]
   NOT?: Prisma.TournamentRegistrationWhereInput | Prisma.TournamentRegistrationWhereInput[]
   tournamentId?: Prisma.StringFilter<"TournamentRegistration"> | string
   playerId?: Prisma.StringFilter<"TournamentRegistration"> | string
+  firstNameSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
+  lastNameSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
+  birthYearSnapshot?: Prisma.IntNullableFilter<"TournamentRegistration"> | number | null
+  playIdSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
   status?: Prisma.EnumRegistrationStatusFilter<"TournamentRegistration"> | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFilter<"TournamentRegistration"> | number
   reservationExpiresAt?: Prisma.DateTimeNullableFilter<"TournamentRegistration"> | Date | string | null
+  paymentDeadline?: Prisma.DateTimeNullableFilter<"TournamentRegistration"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TournamentRegistration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TournamentRegistration"> | Date | string
   tournament?: Prisma.XOR<Prisma.TournamentScalarRelationFilter, Prisma.TournamentWhereInput>
   player?: Prisma.XOR<Prisma.PlayerScalarRelationFilter, Prisma.PlayerWhereInput>
-}, "id">
+  payments?: Prisma.PaymentListRelationFilter
+  deckList?: Prisma.XOR<Prisma.DeckListNullableScalarRelationFilter, Prisma.DeckListWhereInput> | null
+}, "id" | "tournamentId_playerId">
 
 export type TournamentRegistrationOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tournamentId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  firstNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthYearSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  playIdSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   reservationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TournamentRegistrationCountOrderByAggregateInput
@@ -296,73 +362,116 @@ export type TournamentRegistrationScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"TournamentRegistration"> | string
   tournamentId?: Prisma.StringWithAggregatesFilter<"TournamentRegistration"> | string
   playerId?: Prisma.StringWithAggregatesFilter<"TournamentRegistration"> | string
+  firstNameSnapshot?: Prisma.StringNullableWithAggregatesFilter<"TournamentRegistration"> | string | null
+  lastNameSnapshot?: Prisma.StringNullableWithAggregatesFilter<"TournamentRegistration"> | string | null
+  birthYearSnapshot?: Prisma.IntNullableWithAggregatesFilter<"TournamentRegistration"> | number | null
+  playIdSnapshot?: Prisma.StringNullableWithAggregatesFilter<"TournamentRegistration"> | string | null
   status?: Prisma.EnumRegistrationStatusWithAggregatesFilter<"TournamentRegistration"> | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntWithAggregatesFilter<"TournamentRegistration"> | number
   reservationExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TournamentRegistration"> | Date | string | null
+  paymentDeadline?: Prisma.DateTimeNullableWithAggregatesFilter<"TournamentRegistration"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TournamentRegistration"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TournamentRegistration"> | Date | string
 }
 
 export type TournamentRegistrationCreateInput = {
   id?: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tournament: Prisma.TournamentCreateNestedOneWithoutRegistrationsInput
   player: Prisma.PlayerCreateNestedOneWithoutRegistrationsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRegistrationInput
+  deckList?: Prisma.DeckListCreateNestedOneWithoutRegistrationInput
 }
 
 export type TournamentRegistrationUncheckedCreateInput = {
   id?: string
   tournamentId: string
   playerId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRegistrationInput
+  deckList?: Prisma.DeckListUncheckedCreateNestedOneWithoutRegistrationInput
 }
 
 export type TournamentRegistrationUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tournament?: Prisma.TournamentUpdateOneRequiredWithoutRegistrationsNestedInput
   player?: Prisma.PlayerUpdateOneRequiredWithoutRegistrationsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRegistrationNestedInput
+  deckList?: Prisma.DeckListUpdateOneWithoutRegistrationNestedInput
 }
 
 export type TournamentRegistrationUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tournamentId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRegistrationNestedInput
+  deckList?: Prisma.DeckListUncheckedUpdateOneWithoutRegistrationNestedInput
 }
 
 export type TournamentRegistrationCreateManyInput = {
   id?: string
   tournamentId: string
   playerId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type TournamentRegistrationUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -371,9 +480,14 @@ export type TournamentRegistrationUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tournamentId?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -388,18 +502,29 @@ export type TournamentRegistrationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type TournamentRegistrationTournamentIdPlayerIdCompoundUniqueInput = {
+  tournamentId: string
+  playerId: string
+}
+
 export type TournamentRegistrationCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tournamentId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  firstNameSnapshot?: Prisma.SortOrder
+  lastNameSnapshot?: Prisma.SortOrder
+  birthYearSnapshot?: Prisma.SortOrder
+  playIdSnapshot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   reservationExpiresAt?: Prisma.SortOrder
+  paymentDeadline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TournamentRegistrationAvgOrderByAggregateInput = {
+  birthYearSnapshot?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
 }
 
@@ -407,9 +532,14 @@ export type TournamentRegistrationMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tournamentId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  firstNameSnapshot?: Prisma.SortOrder
+  lastNameSnapshot?: Prisma.SortOrder
+  birthYearSnapshot?: Prisma.SortOrder
+  playIdSnapshot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   reservationExpiresAt?: Prisma.SortOrder
+  paymentDeadline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -418,15 +548,26 @@ export type TournamentRegistrationMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tournamentId?: Prisma.SortOrder
   playerId?: Prisma.SortOrder
+  firstNameSnapshot?: Prisma.SortOrder
+  lastNameSnapshot?: Prisma.SortOrder
+  birthYearSnapshot?: Prisma.SortOrder
+  playIdSnapshot?: Prisma.SortOrder
   status?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   reservationExpiresAt?: Prisma.SortOrder
+  paymentDeadline?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TournamentRegistrationSumOrderByAggregateInput = {
+  birthYearSnapshot?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
+}
+
+export type TournamentRegistrationScalarRelationFilter = {
+  is?: Prisma.TournamentRegistrationWhereInput
+  isNot?: Prisma.TournamentRegistrationWhereInput
 }
 
 export type TournamentRegistrationCreateNestedManyWithoutPlayerInput = {
@@ -513,32 +654,78 @@ export type TournamentRegistrationUncheckedUpdateManyWithoutTournamentNestedInpu
   deleteMany?: Prisma.TournamentRegistrationScalarWhereInput | Prisma.TournamentRegistrationScalarWhereInput[]
 }
 
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type EnumRegistrationStatusFieldUpdateOperationsInput = {
   set?: $Enums.RegistrationStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
+export type TournamentRegistrationCreateNestedOneWithoutPaymentsInput = {
+  create?: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutPaymentsInput, Prisma.TournamentRegistrationUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.TournamentRegistrationCreateOrConnectWithoutPaymentsInput
+  connect?: Prisma.TournamentRegistrationWhereUniqueInput
+}
+
+export type TournamentRegistrationUpdateOneRequiredWithoutPaymentsNestedInput = {
+  create?: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutPaymentsInput, Prisma.TournamentRegistrationUncheckedCreateWithoutPaymentsInput>
+  connectOrCreate?: Prisma.TournamentRegistrationCreateOrConnectWithoutPaymentsInput
+  upsert?: Prisma.TournamentRegistrationUpsertWithoutPaymentsInput
+  connect?: Prisma.TournamentRegistrationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TournamentRegistrationUpdateToOneWithWhereWithoutPaymentsInput, Prisma.TournamentRegistrationUpdateWithoutPaymentsInput>, Prisma.TournamentRegistrationUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type TournamentRegistrationCreateNestedOneWithoutDeckListInput = {
+  create?: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutDeckListInput, Prisma.TournamentRegistrationUncheckedCreateWithoutDeckListInput>
+  connectOrCreate?: Prisma.TournamentRegistrationCreateOrConnectWithoutDeckListInput
+  connect?: Prisma.TournamentRegistrationWhereUniqueInput
+}
+
+export type TournamentRegistrationUpdateOneRequiredWithoutDeckListNestedInput = {
+  create?: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutDeckListInput, Prisma.TournamentRegistrationUncheckedCreateWithoutDeckListInput>
+  connectOrCreate?: Prisma.TournamentRegistrationCreateOrConnectWithoutDeckListInput
+  upsert?: Prisma.TournamentRegistrationUpsertWithoutDeckListInput
+  connect?: Prisma.TournamentRegistrationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TournamentRegistrationUpdateToOneWithWhereWithoutDeckListInput, Prisma.TournamentRegistrationUpdateWithoutDeckListInput>, Prisma.TournamentRegistrationUncheckedUpdateWithoutDeckListInput>
 }
 
 export type TournamentRegistrationCreateWithoutPlayerInput = {
   id?: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tournament: Prisma.TournamentCreateNestedOneWithoutRegistrationsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRegistrationInput
+  deckList?: Prisma.DeckListCreateNestedOneWithoutRegistrationInput
 }
 
 export type TournamentRegistrationUncheckedCreateWithoutPlayerInput = {
   id?: string
   tournamentId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRegistrationInput
+  deckList?: Prisma.DeckListUncheckedCreateNestedOneWithoutRegistrationInput
 }
 
 export type TournamentRegistrationCreateOrConnectWithoutPlayerInput = {
@@ -574,31 +761,50 @@ export type TournamentRegistrationScalarWhereInput = {
   id?: Prisma.StringFilter<"TournamentRegistration"> | string
   tournamentId?: Prisma.StringFilter<"TournamentRegistration"> | string
   playerId?: Prisma.StringFilter<"TournamentRegistration"> | string
+  firstNameSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
+  lastNameSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
+  birthYearSnapshot?: Prisma.IntNullableFilter<"TournamentRegistration"> | number | null
+  playIdSnapshot?: Prisma.StringNullableFilter<"TournamentRegistration"> | string | null
   status?: Prisma.EnumRegistrationStatusFilter<"TournamentRegistration"> | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFilter<"TournamentRegistration"> | number
   reservationExpiresAt?: Prisma.DateTimeNullableFilter<"TournamentRegistration"> | Date | string | null
+  paymentDeadline?: Prisma.DateTimeNullableFilter<"TournamentRegistration"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"TournamentRegistration"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TournamentRegistration"> | Date | string
 }
 
 export type TournamentRegistrationCreateWithoutTournamentInput = {
   id?: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   player: Prisma.PlayerCreateNestedOneWithoutRegistrationsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRegistrationInput
+  deckList?: Prisma.DeckListCreateNestedOneWithoutRegistrationInput
 }
 
 export type TournamentRegistrationUncheckedCreateWithoutTournamentInput = {
   id?: string
   playerId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRegistrationInput
+  deckList?: Prisma.DeckListUncheckedCreateNestedOneWithoutRegistrationInput
 }
 
 export type TournamentRegistrationCreateOrConnectWithoutTournamentInput = {
@@ -627,42 +833,234 @@ export type TournamentRegistrationUpdateManyWithWhereWithoutTournamentInput = {
   data: Prisma.XOR<Prisma.TournamentRegistrationUpdateManyMutationInput, Prisma.TournamentRegistrationUncheckedUpdateManyWithoutTournamentInput>
 }
 
-export type TournamentRegistrationCreateManyPlayerInput = {
+export type TournamentRegistrationCreateWithoutPaymentsInput = {
   id?: string
-  tournamentId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tournament: Prisma.TournamentCreateNestedOneWithoutRegistrationsInput
+  player: Prisma.PlayerCreateNestedOneWithoutRegistrationsInput
+  deckList?: Prisma.DeckListCreateNestedOneWithoutRegistrationInput
+}
+
+export type TournamentRegistrationUncheckedCreateWithoutPaymentsInput = {
+  id?: string
+  tournamentId: string
+  playerId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
+  status: $Enums.RegistrationStatus
+  entryFeeCents: number
+  reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deckList?: Prisma.DeckListUncheckedCreateNestedOneWithoutRegistrationInput
+}
+
+export type TournamentRegistrationCreateOrConnectWithoutPaymentsInput = {
+  where: Prisma.TournamentRegistrationWhereUniqueInput
+  create: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutPaymentsInput, Prisma.TournamentRegistrationUncheckedCreateWithoutPaymentsInput>
+}
+
+export type TournamentRegistrationUpsertWithoutPaymentsInput = {
+  update: Prisma.XOR<Prisma.TournamentRegistrationUpdateWithoutPaymentsInput, Prisma.TournamentRegistrationUncheckedUpdateWithoutPaymentsInput>
+  create: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutPaymentsInput, Prisma.TournamentRegistrationUncheckedCreateWithoutPaymentsInput>
+  where?: Prisma.TournamentRegistrationWhereInput
+}
+
+export type TournamentRegistrationUpdateToOneWithWhereWithoutPaymentsInput = {
+  where?: Prisma.TournamentRegistrationWhereInput
+  data: Prisma.XOR<Prisma.TournamentRegistrationUpdateWithoutPaymentsInput, Prisma.TournamentRegistrationUncheckedUpdateWithoutPaymentsInput>
+}
+
+export type TournamentRegistrationUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+  entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tournament?: Prisma.TournamentUpdateOneRequiredWithoutRegistrationsNestedInput
+  player?: Prisma.PlayerUpdateOneRequiredWithoutRegistrationsNestedInput
+  deckList?: Prisma.DeckListUpdateOneWithoutRegistrationNestedInput
+}
+
+export type TournamentRegistrationUncheckedUpdateWithoutPaymentsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tournamentId?: Prisma.StringFieldUpdateOperationsInput | string
+  playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+  entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deckList?: Prisma.DeckListUncheckedUpdateOneWithoutRegistrationNestedInput
+}
+
+export type TournamentRegistrationCreateWithoutDeckListInput = {
+  id?: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
+  status: $Enums.RegistrationStatus
+  entryFeeCents: number
+  reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tournament: Prisma.TournamentCreateNestedOneWithoutRegistrationsInput
+  player: Prisma.PlayerCreateNestedOneWithoutRegistrationsInput
+  payments?: Prisma.PaymentCreateNestedManyWithoutRegistrationInput
+}
+
+export type TournamentRegistrationUncheckedCreateWithoutDeckListInput = {
+  id?: string
+  tournamentId: string
+  playerId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
+  status: $Enums.RegistrationStatus
+  entryFeeCents: number
+  reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutRegistrationInput
+}
+
+export type TournamentRegistrationCreateOrConnectWithoutDeckListInput = {
+  where: Prisma.TournamentRegistrationWhereUniqueInput
+  create: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutDeckListInput, Prisma.TournamentRegistrationUncheckedCreateWithoutDeckListInput>
+}
+
+export type TournamentRegistrationUpsertWithoutDeckListInput = {
+  update: Prisma.XOR<Prisma.TournamentRegistrationUpdateWithoutDeckListInput, Prisma.TournamentRegistrationUncheckedUpdateWithoutDeckListInput>
+  create: Prisma.XOR<Prisma.TournamentRegistrationCreateWithoutDeckListInput, Prisma.TournamentRegistrationUncheckedCreateWithoutDeckListInput>
+  where?: Prisma.TournamentRegistrationWhereInput
+}
+
+export type TournamentRegistrationUpdateToOneWithWhereWithoutDeckListInput = {
+  where?: Prisma.TournamentRegistrationWhereInput
+  data: Prisma.XOR<Prisma.TournamentRegistrationUpdateWithoutDeckListInput, Prisma.TournamentRegistrationUncheckedUpdateWithoutDeckListInput>
+}
+
+export type TournamentRegistrationUpdateWithoutDeckListInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+  entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tournament?: Prisma.TournamentUpdateOneRequiredWithoutRegistrationsNestedInput
+  player?: Prisma.PlayerUpdateOneRequiredWithoutRegistrationsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRegistrationNestedInput
+}
+
+export type TournamentRegistrationUncheckedUpdateWithoutDeckListInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tournamentId?: Prisma.StringFieldUpdateOperationsInput | string
+  playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
+  entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
+  reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRegistrationNestedInput
+}
+
+export type TournamentRegistrationCreateManyPlayerInput = {
+  id?: string
+  tournamentId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
+  status: $Enums.RegistrationStatus
+  entryFeeCents: number
+  reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type TournamentRegistrationUpdateWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tournament?: Prisma.TournamentUpdateOneRequiredWithoutRegistrationsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRegistrationNestedInput
+  deckList?: Prisma.DeckListUpdateOneWithoutRegistrationNestedInput
 }
 
 export type TournamentRegistrationUncheckedUpdateWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tournamentId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRegistrationNestedInput
+  deckList?: Prisma.DeckListUncheckedUpdateOneWithoutRegistrationNestedInput
 }
 
 export type TournamentRegistrationUncheckedUpdateManyWithoutPlayerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tournamentId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -670,65 +1068,131 @@ export type TournamentRegistrationUncheckedUpdateManyWithoutPlayerInput = {
 export type TournamentRegistrationCreateManyTournamentInput = {
   id?: string
   playerId: string
+  firstNameSnapshot?: string | null
+  lastNameSnapshot?: string | null
+  birthYearSnapshot?: number | null
+  playIdSnapshot?: string | null
   status: $Enums.RegistrationStatus
   entryFeeCents: number
   reservationExpiresAt?: Date | string | null
+  paymentDeadline?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type TournamentRegistrationUpdateWithoutTournamentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   player?: Prisma.PlayerUpdateOneRequiredWithoutRegistrationsNestedInput
+  payments?: Prisma.PaymentUpdateManyWithoutRegistrationNestedInput
+  deckList?: Prisma.DeckListUpdateOneWithoutRegistrationNestedInput
 }
 
 export type TournamentRegistrationUncheckedUpdateWithoutTournamentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  payments?: Prisma.PaymentUncheckedUpdateManyWithoutRegistrationNestedInput
+  deckList?: Prisma.DeckListUncheckedUpdateOneWithoutRegistrationNestedInput
 }
 
 export type TournamentRegistrationUncheckedUpdateManyWithoutTournamentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   playerId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthYearSnapshot?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  playIdSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumRegistrationStatusFieldUpdateOperationsInput | $Enums.RegistrationStatus
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   reservationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type TournamentRegistrationCountOutputType
+ */
+
+export type TournamentRegistrationCountOutputType = {
+  payments: number
+}
+
+export type TournamentRegistrationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  payments?: boolean | TournamentRegistrationCountOutputTypeCountPaymentsArgs
+}
+
+/**
+ * TournamentRegistrationCountOutputType without action
+ */
+export type TournamentRegistrationCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TournamentRegistrationCountOutputType
+   */
+  select?: Prisma.TournamentRegistrationCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TournamentRegistrationCountOutputType without action
+ */
+export type TournamentRegistrationCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PaymentWhereInput
+}
 
 
 export type TournamentRegistrationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tournamentId?: boolean
   playerId?: boolean
+  firstNameSnapshot?: boolean
+  lastNameSnapshot?: boolean
+  birthYearSnapshot?: boolean
+  playIdSnapshot?: boolean
   status?: boolean
   entryFeeCents?: boolean
   reservationExpiresAt?: boolean
+  paymentDeadline?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tournament?: boolean | Prisma.TournamentDefaultArgs<ExtArgs>
   player?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  payments?: boolean | Prisma.TournamentRegistration$paymentsArgs<ExtArgs>
+  deckList?: boolean | Prisma.TournamentRegistration$deckListArgs<ExtArgs>
+  _count?: boolean | Prisma.TournamentRegistrationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tournamentRegistration"]>
 
 export type TournamentRegistrationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tournamentId?: boolean
   playerId?: boolean
+  firstNameSnapshot?: boolean
+  lastNameSnapshot?: boolean
+  birthYearSnapshot?: boolean
+  playIdSnapshot?: boolean
   status?: boolean
   entryFeeCents?: boolean
   reservationExpiresAt?: boolean
+  paymentDeadline?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tournament?: boolean | Prisma.TournamentDefaultArgs<ExtArgs>
@@ -739,9 +1203,14 @@ export type TournamentRegistrationSelectUpdateManyAndReturn<ExtArgs extends runt
   id?: boolean
   tournamentId?: boolean
   playerId?: boolean
+  firstNameSnapshot?: boolean
+  lastNameSnapshot?: boolean
+  birthYearSnapshot?: boolean
+  playIdSnapshot?: boolean
   status?: boolean
   entryFeeCents?: boolean
   reservationExpiresAt?: boolean
+  paymentDeadline?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tournament?: boolean | Prisma.TournamentDefaultArgs<ExtArgs>
@@ -752,17 +1221,25 @@ export type TournamentRegistrationSelectScalar = {
   id?: boolean
   tournamentId?: boolean
   playerId?: boolean
+  firstNameSnapshot?: boolean
+  lastNameSnapshot?: boolean
+  birthYearSnapshot?: boolean
+  playIdSnapshot?: boolean
   status?: boolean
   entryFeeCents?: boolean
   reservationExpiresAt?: boolean
+  paymentDeadline?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TournamentRegistrationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tournamentId" | "playerId" | "status" | "entryFeeCents" | "reservationExpiresAt" | "createdAt" | "updatedAt", ExtArgs["result"]["tournamentRegistration"]>
+export type TournamentRegistrationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tournamentId" | "playerId" | "firstNameSnapshot" | "lastNameSnapshot" | "birthYearSnapshot" | "playIdSnapshot" | "status" | "entryFeeCents" | "reservationExpiresAt" | "paymentDeadline" | "createdAt" | "updatedAt", ExtArgs["result"]["tournamentRegistration"]>
 export type TournamentRegistrationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tournament?: boolean | Prisma.TournamentDefaultArgs<ExtArgs>
   player?: boolean | Prisma.PlayerDefaultArgs<ExtArgs>
+  payments?: boolean | Prisma.TournamentRegistration$paymentsArgs<ExtArgs>
+  deckList?: boolean | Prisma.TournamentRegistration$deckListArgs<ExtArgs>
+  _count?: boolean | Prisma.TournamentRegistrationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TournamentRegistrationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tournament?: boolean | Prisma.TournamentDefaultArgs<ExtArgs>
@@ -778,14 +1255,21 @@ export type $TournamentRegistrationPayload<ExtArgs extends runtime.Types.Extensi
   objects: {
     tournament: Prisma.$TournamentPayload<ExtArgs>
     player: Prisma.$PlayerPayload<ExtArgs>
+    payments: Prisma.$PaymentPayload<ExtArgs>[]
+    deckList: Prisma.$DeckListPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tournamentId: string
     playerId: string
+    firstNameSnapshot: string | null
+    lastNameSnapshot: string | null
+    birthYearSnapshot: number | null
+    playIdSnapshot: string | null
     status: $Enums.RegistrationStatus
     entryFeeCents: number
     reservationExpiresAt: Date | null
+    paymentDeadline: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["tournamentRegistration"]>
@@ -1184,6 +1668,8 @@ export interface Prisma__TournamentRegistrationClient<T, Null = never, ExtArgs e
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tournament<T extends Prisma.TournamentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TournamentDefaultArgs<ExtArgs>>): Prisma.Prisma__TournamentClient<runtime.Types.Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   player<T extends Prisma.PlayerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlayerDefaultArgs<ExtArgs>>): Prisma.Prisma__PlayerClient<runtime.Types.Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  payments<T extends Prisma.TournamentRegistration$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TournamentRegistration$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  deckList<T extends Prisma.TournamentRegistration$deckListArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TournamentRegistration$deckListArgs<ExtArgs>>): Prisma.Prisma__DeckListClient<runtime.Types.Result.GetResult<Prisma.$DeckListPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1216,9 +1702,14 @@ export interface TournamentRegistrationFieldRefs {
   readonly id: Prisma.FieldRef<"TournamentRegistration", 'String'>
   readonly tournamentId: Prisma.FieldRef<"TournamentRegistration", 'String'>
   readonly playerId: Prisma.FieldRef<"TournamentRegistration", 'String'>
+  readonly firstNameSnapshot: Prisma.FieldRef<"TournamentRegistration", 'String'>
+  readonly lastNameSnapshot: Prisma.FieldRef<"TournamentRegistration", 'String'>
+  readonly birthYearSnapshot: Prisma.FieldRef<"TournamentRegistration", 'Int'>
+  readonly playIdSnapshot: Prisma.FieldRef<"TournamentRegistration", 'String'>
   readonly status: Prisma.FieldRef<"TournamentRegistration", 'RegistrationStatus'>
   readonly entryFeeCents: Prisma.FieldRef<"TournamentRegistration", 'Int'>
   readonly reservationExpiresAt: Prisma.FieldRef<"TournamentRegistration", 'DateTime'>
+  readonly paymentDeadline: Prisma.FieldRef<"TournamentRegistration", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"TournamentRegistration", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TournamentRegistration", 'DateTime'>
 }
@@ -1619,6 +2110,49 @@ export type TournamentRegistrationDeleteManyArgs<ExtArgs extends runtime.Types.E
    * Limit how many TournamentRegistrations to delete.
    */
   limit?: number
+}
+
+/**
+ * TournamentRegistration.payments
+ */
+export type TournamentRegistration$paymentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Payment
+   */
+  select?: Prisma.PaymentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Payment
+   */
+  omit?: Prisma.PaymentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PaymentInclude<ExtArgs> | null
+  where?: Prisma.PaymentWhereInput
+  orderBy?: Prisma.PaymentOrderByWithRelationInput | Prisma.PaymentOrderByWithRelationInput[]
+  cursor?: Prisma.PaymentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * TournamentRegistration.deckList
+ */
+export type TournamentRegistration$deckListArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DeckList
+   */
+  select?: Prisma.DeckListSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the DeckList
+   */
+  omit?: Prisma.DeckListOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DeckListInclude<ExtArgs> | null
+  where?: Prisma.DeckListWhereInput
 }
 
 /**

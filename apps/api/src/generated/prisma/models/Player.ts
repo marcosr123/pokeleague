@@ -474,10 +474,6 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type PlayerCreateNestedOneWithoutRegistrationsInput = {
   create?: Prisma.XOR<Prisma.PlayerCreateWithoutRegistrationsInput, Prisma.PlayerUncheckedCreateWithoutRegistrationsInput>
   connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutRegistrationsInput

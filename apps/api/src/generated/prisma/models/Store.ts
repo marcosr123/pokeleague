@@ -29,6 +29,13 @@ export type StoreMinAggregateOutputType = {
   name: string | null
   slug: string | null
   description: string | null
+  logoUrl: string | null
+  address: string | null
+  city: string | null
+  state: string | null
+  pixKey: string | null
+  pixInstructions: string | null
+  status: $Enums.StoreStatus | null
   createdAt: Date | null
 }
 
@@ -37,6 +44,13 @@ export type StoreMaxAggregateOutputType = {
   name: string | null
   slug: string | null
   description: string | null
+  logoUrl: string | null
+  address: string | null
+  city: string | null
+  state: string | null
+  pixKey: string | null
+  pixInstructions: string | null
+  status: $Enums.StoreStatus | null
   createdAt: Date | null
 }
 
@@ -45,6 +59,13 @@ export type StoreCountAggregateOutputType = {
   name: number
   slug: number
   description: number
+  logoUrl: number
+  address: number
+  city: number
+  state: number
+  pixKey: number
+  pixInstructions: number
+  status: number
   createdAt: number
   _all: number
 }
@@ -55,6 +76,13 @@ export type StoreMinAggregateInputType = {
   name?: true
   slug?: true
   description?: true
+  logoUrl?: true
+  address?: true
+  city?: true
+  state?: true
+  pixKey?: true
+  pixInstructions?: true
+  status?: true
   createdAt?: true
 }
 
@@ -63,6 +91,13 @@ export type StoreMaxAggregateInputType = {
   name?: true
   slug?: true
   description?: true
+  logoUrl?: true
+  address?: true
+  city?: true
+  state?: true
+  pixKey?: true
+  pixInstructions?: true
+  status?: true
   createdAt?: true
 }
 
@@ -71,6 +106,13 @@ export type StoreCountAggregateInputType = {
   name?: true
   slug?: true
   description?: true
+  logoUrl?: true
+  address?: true
+  city?: true
+  state?: true
+  pixKey?: true
+  pixInstructions?: true
+  status?: true
   createdAt?: true
   _all?: true
 }
@@ -152,6 +194,13 @@ export type StoreGroupByOutputType = {
   name: string
   slug: string
   description: string | null
+  logoUrl: string | null
+  address: string | null
+  city: string | null
+  state: string | null
+  pixKey: string | null
+  pixInstructions: string | null
+  status: $Enums.StoreStatus
   createdAt: Date
   _count: StoreCountAggregateOutputType | null
   _min: StoreMinAggregateOutputType | null
@@ -181,6 +230,13 @@ export type StoreWhereInput = {
   name?: Prisma.StringFilter<"Store"> | string
   slug?: Prisma.StringFilter<"Store"> | string
   description?: Prisma.StringNullableFilter<"Store"> | string | null
+  logoUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  address?: Prisma.StringNullableFilter<"Store"> | string | null
+  city?: Prisma.StringNullableFilter<"Store"> | string | null
+  state?: Prisma.StringNullableFilter<"Store"> | string | null
+  pixKey?: Prisma.StringNullableFilter<"Store"> | string | null
+  pixInstructions?: Prisma.StringNullableFilter<"Store"> | string | null
+  status?: Prisma.EnumStoreStatusFilter<"Store"> | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   members?: Prisma.StoreMemberListRelationFilter
   tournaments?: Prisma.TournamentListRelationFilter
@@ -191,6 +247,13 @@ export type StoreOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  state?: Prisma.SortOrderInput | Prisma.SortOrder
+  pixKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  pixInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   members?: Prisma.StoreMemberOrderByRelationAggregateInput
   tournaments?: Prisma.TournamentOrderByRelationAggregateInput
@@ -204,6 +267,13 @@ export type StoreWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.StoreWhereInput | Prisma.StoreWhereInput[]
   name?: Prisma.StringFilter<"Store"> | string
   description?: Prisma.StringNullableFilter<"Store"> | string | null
+  logoUrl?: Prisma.StringNullableFilter<"Store"> | string | null
+  address?: Prisma.StringNullableFilter<"Store"> | string | null
+  city?: Prisma.StringNullableFilter<"Store"> | string | null
+  state?: Prisma.StringNullableFilter<"Store"> | string | null
+  pixKey?: Prisma.StringNullableFilter<"Store"> | string | null
+  pixInstructions?: Prisma.StringNullableFilter<"Store"> | string | null
+  status?: Prisma.EnumStoreStatusFilter<"Store"> | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFilter<"Store"> | Date | string
   members?: Prisma.StoreMemberListRelationFilter
   tournaments?: Prisma.TournamentListRelationFilter
@@ -214,6 +284,13 @@ export type StoreOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  logoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  state?: Prisma.SortOrderInput | Prisma.SortOrder
+  pixKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  pixInstructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.StoreCountOrderByAggregateInput
   _max?: Prisma.StoreMaxOrderByAggregateInput
@@ -228,6 +305,13 @@ export type StoreScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Store"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Store"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  logoUrl?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  address?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  state?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  pixKey?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  pixInstructions?: Prisma.StringNullableWithAggregatesFilter<"Store"> | string | null
+  status?: Prisma.EnumStoreStatusWithAggregatesFilter<"Store"> | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Store"> | Date | string
 }
 
@@ -236,6 +320,13 @@ export type StoreCreateInput = {
   name: string
   slug: string
   description?: string | null
+  logoUrl?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pixKey?: string | null
+  pixInstructions?: string | null
+  status?: $Enums.StoreStatus
   createdAt?: Date | string
   members?: Prisma.StoreMemberCreateNestedManyWithoutStoreInput
   tournaments?: Prisma.TournamentCreateNestedManyWithoutStoreInput
@@ -246,6 +337,13 @@ export type StoreUncheckedCreateInput = {
   name: string
   slug: string
   description?: string | null
+  logoUrl?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pixKey?: string | null
+  pixInstructions?: string | null
+  status?: $Enums.StoreStatus
   createdAt?: Date | string
   members?: Prisma.StoreMemberUncheckedCreateNestedManyWithoutStoreInput
   tournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutStoreInput
@@ -256,6 +354,13 @@ export type StoreUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.StoreMemberUpdateManyWithoutStoreNestedInput
   tournaments?: Prisma.TournamentUpdateManyWithoutStoreNestedInput
@@ -266,6 +371,13 @@ export type StoreUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.StoreMemberUncheckedUpdateManyWithoutStoreNestedInput
   tournaments?: Prisma.TournamentUncheckedUpdateManyWithoutStoreNestedInput
@@ -276,6 +388,13 @@ export type StoreCreateManyInput = {
   name: string
   slug: string
   description?: string | null
+  logoUrl?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pixKey?: string | null
+  pixInstructions?: string | null
+  status?: $Enums.StoreStatus
   createdAt?: Date | string
 }
 
@@ -284,6 +403,13 @@ export type StoreUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -292,6 +418,13 @@ export type StoreUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -300,6 +433,13 @@ export type StoreCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  address?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  pixKey?: Prisma.SortOrder
+  pixInstructions?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -308,6 +448,13 @@ export type StoreMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  address?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  pixKey?: Prisma.SortOrder
+  pixInstructions?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -316,12 +463,23 @@ export type StoreMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  logoUrl?: Prisma.SortOrder
+  address?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  pixKey?: Prisma.SortOrder
+  pixInstructions?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type StoreScalarRelationFilter = {
   is?: Prisma.StoreWhereInput
   isNot?: Prisma.StoreWhereInput
+}
+
+export type EnumStoreStatusFieldUpdateOperationsInput = {
+  set?: $Enums.StoreStatus
 }
 
 export type StoreCreateNestedOneWithoutMembersInput = {
@@ -357,6 +515,13 @@ export type StoreCreateWithoutMembersInput = {
   name: string
   slug: string
   description?: string | null
+  logoUrl?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pixKey?: string | null
+  pixInstructions?: string | null
+  status?: $Enums.StoreStatus
   createdAt?: Date | string
   tournaments?: Prisma.TournamentCreateNestedManyWithoutStoreInput
 }
@@ -366,6 +531,13 @@ export type StoreUncheckedCreateWithoutMembersInput = {
   name: string
   slug: string
   description?: string | null
+  logoUrl?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pixKey?: string | null
+  pixInstructions?: string | null
+  status?: $Enums.StoreStatus
   createdAt?: Date | string
   tournaments?: Prisma.TournamentUncheckedCreateNestedManyWithoutStoreInput
 }
@@ -391,6 +563,13 @@ export type StoreUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tournaments?: Prisma.TournamentUpdateManyWithoutStoreNestedInput
 }
@@ -400,6 +579,13 @@ export type StoreUncheckedUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tournaments?: Prisma.TournamentUncheckedUpdateManyWithoutStoreNestedInput
 }
@@ -409,6 +595,13 @@ export type StoreCreateWithoutTournamentsInput = {
   name: string
   slug: string
   description?: string | null
+  logoUrl?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pixKey?: string | null
+  pixInstructions?: string | null
+  status?: $Enums.StoreStatus
   createdAt?: Date | string
   members?: Prisma.StoreMemberCreateNestedManyWithoutStoreInput
 }
@@ -418,6 +611,13 @@ export type StoreUncheckedCreateWithoutTournamentsInput = {
   name: string
   slug: string
   description?: string | null
+  logoUrl?: string | null
+  address?: string | null
+  city?: string | null
+  state?: string | null
+  pixKey?: string | null
+  pixInstructions?: string | null
+  status?: $Enums.StoreStatus
   createdAt?: Date | string
   members?: Prisma.StoreMemberUncheckedCreateNestedManyWithoutStoreInput
 }
@@ -443,6 +643,13 @@ export type StoreUpdateWithoutTournamentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.StoreMemberUpdateManyWithoutStoreNestedInput
 }
@@ -452,6 +659,13 @@ export type StoreUncheckedUpdateWithoutTournamentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  state?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pixInstructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStoreStatusFieldUpdateOperationsInput | $Enums.StoreStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.StoreMemberUncheckedUpdateManyWithoutStoreNestedInput
 }
@@ -501,6 +715,13 @@ export type StoreSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   name?: boolean
   slug?: boolean
   description?: boolean
+  logoUrl?: boolean
+  address?: boolean
+  city?: boolean
+  state?: boolean
+  pixKey?: boolean
+  pixInstructions?: boolean
+  status?: boolean
   createdAt?: boolean
   members?: boolean | Prisma.Store$membersArgs<ExtArgs>
   tournaments?: boolean | Prisma.Store$tournamentsArgs<ExtArgs>
@@ -512,6 +733,13 @@ export type StoreSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   slug?: boolean
   description?: boolean
+  logoUrl?: boolean
+  address?: boolean
+  city?: boolean
+  state?: boolean
+  pixKey?: boolean
+  pixInstructions?: boolean
+  status?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["store"]>
 
@@ -520,6 +748,13 @@ export type StoreSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   name?: boolean
   slug?: boolean
   description?: boolean
+  logoUrl?: boolean
+  address?: boolean
+  city?: boolean
+  state?: boolean
+  pixKey?: boolean
+  pixInstructions?: boolean
+  status?: boolean
   createdAt?: boolean
 }, ExtArgs["result"]["store"]>
 
@@ -528,10 +763,17 @@ export type StoreSelectScalar = {
   name?: boolean
   slug?: boolean
   description?: boolean
+  logoUrl?: boolean
+  address?: boolean
+  city?: boolean
+  state?: boolean
+  pixKey?: boolean
+  pixInstructions?: boolean
+  status?: boolean
   createdAt?: boolean
 }
 
-export type StoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "createdAt", ExtArgs["result"]["store"]>
+export type StoreOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "logoUrl" | "address" | "city" | "state" | "pixKey" | "pixInstructions" | "status" | "createdAt", ExtArgs["result"]["store"]>
 export type StoreInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | Prisma.Store$membersArgs<ExtArgs>
   tournaments?: boolean | Prisma.Store$tournamentsArgs<ExtArgs>
@@ -551,6 +793,13 @@ export type $StorePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     name: string
     slug: string
     description: string | null
+    logoUrl: string | null
+    address: string | null
+    city: string | null
+    state: string | null
+    pixKey: string | null
+    pixInstructions: string | null
+    status: $Enums.StoreStatus
     createdAt: Date
   }, ExtArgs["result"]["store"]>
   composites: {}
@@ -981,6 +1230,13 @@ export interface StoreFieldRefs {
   readonly name: Prisma.FieldRef<"Store", 'String'>
   readonly slug: Prisma.FieldRef<"Store", 'String'>
   readonly description: Prisma.FieldRef<"Store", 'String'>
+  readonly logoUrl: Prisma.FieldRef<"Store", 'String'>
+  readonly address: Prisma.FieldRef<"Store", 'String'>
+  readonly city: Prisma.FieldRef<"Store", 'String'>
+  readonly state: Prisma.FieldRef<"Store", 'String'>
+  readonly pixKey: Prisma.FieldRef<"Store", 'String'>
+  readonly pixInstructions: Prisma.FieldRef<"Store", 'String'>
+  readonly status: Prisma.FieldRef<"Store", 'StoreStatus'>
   readonly createdAt: Prisma.FieldRef<"Store", 'DateTime'>
 }
     

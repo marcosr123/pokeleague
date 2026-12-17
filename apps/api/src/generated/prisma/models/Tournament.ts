@@ -29,22 +29,31 @@ export type AggregateTournament = {
 export type TournamentAvgAggregateOutputType = {
   maxParticipants: number | null
   entryFeeCents: number | null
+  paymentDeadlineHours: number | null
 }
 
 export type TournamentSumAggregateOutputType = {
   maxParticipants: number | null
   entryFeeCents: number | null
+  paymentDeadlineHours: number | null
 }
 
 export type TournamentMinAggregateOutputType = {
   id: string | null
   storeId: string | null
   name: string | null
+  slug: string | null
   description: string | null
+  eventType: $Enums.EventType | null
   startsAt: Date | null
+  registrationStartsAt: Date | null
+  registrationEndsAt: Date | null
   maxParticipants: number | null
   entryFeeCents: number | null
   format: string | null
+  requiresDeckList: boolean | null
+  deckListDeadline: Date | null
+  paymentDeadlineHours: number | null
   status: $Enums.TournamentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -54,11 +63,18 @@ export type TournamentMaxAggregateOutputType = {
   id: string | null
   storeId: string | null
   name: string | null
+  slug: string | null
   description: string | null
+  eventType: $Enums.EventType | null
   startsAt: Date | null
+  registrationStartsAt: Date | null
+  registrationEndsAt: Date | null
   maxParticipants: number | null
   entryFeeCents: number | null
   format: string | null
+  requiresDeckList: boolean | null
+  deckListDeadline: Date | null
+  paymentDeadlineHours: number | null
   status: $Enums.TournamentStatus | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -68,11 +84,18 @@ export type TournamentCountAggregateOutputType = {
   id: number
   storeId: number
   name: number
+  slug: number
   description: number
+  eventType: number
   startsAt: number
+  registrationStartsAt: number
+  registrationEndsAt: number
   maxParticipants: number
   entryFeeCents: number
   format: number
+  requiresDeckList: number
+  deckListDeadline: number
+  paymentDeadlineHours: number
   status: number
   createdAt: number
   updatedAt: number
@@ -83,22 +106,31 @@ export type TournamentCountAggregateOutputType = {
 export type TournamentAvgAggregateInputType = {
   maxParticipants?: true
   entryFeeCents?: true
+  paymentDeadlineHours?: true
 }
 
 export type TournamentSumAggregateInputType = {
   maxParticipants?: true
   entryFeeCents?: true
+  paymentDeadlineHours?: true
 }
 
 export type TournamentMinAggregateInputType = {
   id?: true
   storeId?: true
   name?: true
+  slug?: true
   description?: true
+  eventType?: true
   startsAt?: true
+  registrationStartsAt?: true
+  registrationEndsAt?: true
   maxParticipants?: true
   entryFeeCents?: true
   format?: true
+  requiresDeckList?: true
+  deckListDeadline?: true
+  paymentDeadlineHours?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -108,11 +140,18 @@ export type TournamentMaxAggregateInputType = {
   id?: true
   storeId?: true
   name?: true
+  slug?: true
   description?: true
+  eventType?: true
   startsAt?: true
+  registrationStartsAt?: true
+  registrationEndsAt?: true
   maxParticipants?: true
   entryFeeCents?: true
   format?: true
+  requiresDeckList?: true
+  deckListDeadline?: true
+  paymentDeadlineHours?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -122,11 +161,18 @@ export type TournamentCountAggregateInputType = {
   id?: true
   storeId?: true
   name?: true
+  slug?: true
   description?: true
+  eventType?: true
   startsAt?: true
+  registrationStartsAt?: true
+  registrationEndsAt?: true
   maxParticipants?: true
   entryFeeCents?: true
   format?: true
+  requiresDeckList?: true
+  deckListDeadline?: true
+  paymentDeadlineHours?: true
   status?: true
   createdAt?: true
   updatedAt?: true
@@ -223,11 +269,18 @@ export type TournamentGroupByOutputType = {
   id: string
   storeId: string
   name: string
+  slug: string | null
   description: string | null
+  eventType: $Enums.EventType
   startsAt: Date
+  registrationStartsAt: Date | null
+  registrationEndsAt: Date | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList: boolean
+  deckListDeadline: Date | null
+  paymentDeadlineHours: number
   status: $Enums.TournamentStatus
   createdAt: Date
   updatedAt: Date
@@ -260,11 +313,18 @@ export type TournamentWhereInput = {
   id?: Prisma.StringFilter<"Tournament"> | string
   storeId?: Prisma.StringFilter<"Tournament"> | string
   name?: Prisma.StringFilter<"Tournament"> | string
+  slug?: Prisma.StringNullableFilter<"Tournament"> | string | null
   description?: Prisma.StringNullableFilter<"Tournament"> | string | null
+  eventType?: Prisma.EnumEventTypeFilter<"Tournament"> | $Enums.EventType
   startsAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
+  registrationStartsAt?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
+  registrationEndsAt?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
   maxParticipants?: Prisma.IntFilter<"Tournament"> | number
   entryFeeCents?: Prisma.IntFilter<"Tournament"> | number
   format?: Prisma.StringFilter<"Tournament"> | string
+  requiresDeckList?: Prisma.BoolFilter<"Tournament"> | boolean
+  deckListDeadline?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFilter<"Tournament"> | number
   status?: Prisma.EnumTournamentStatusFilter<"Tournament"> | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
@@ -276,11 +336,18 @@ export type TournamentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventType?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
+  registrationStartsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  registrationEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   maxParticipants?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   format?: Prisma.SortOrder
+  requiresDeckList?: Prisma.SortOrder
+  deckListDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentDeadlineHours?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -295,11 +362,18 @@ export type TournamentWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TournamentWhereInput | Prisma.TournamentWhereInput[]
   storeId?: Prisma.StringFilter<"Tournament"> | string
   name?: Prisma.StringFilter<"Tournament"> | string
+  slug?: Prisma.StringNullableFilter<"Tournament"> | string | null
   description?: Prisma.StringNullableFilter<"Tournament"> | string | null
+  eventType?: Prisma.EnumEventTypeFilter<"Tournament"> | $Enums.EventType
   startsAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
+  registrationStartsAt?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
+  registrationEndsAt?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
   maxParticipants?: Prisma.IntFilter<"Tournament"> | number
   entryFeeCents?: Prisma.IntFilter<"Tournament"> | number
   format?: Prisma.StringFilter<"Tournament"> | string
+  requiresDeckList?: Prisma.BoolFilter<"Tournament"> | boolean
+  deckListDeadline?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFilter<"Tournament"> | number
   status?: Prisma.EnumTournamentStatusFilter<"Tournament"> | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
@@ -311,11 +385,18 @@ export type TournamentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventType?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
+  registrationStartsAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  registrationEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   maxParticipants?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   format?: Prisma.SortOrder
+  requiresDeckList?: Prisma.SortOrder
+  deckListDeadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  paymentDeadlineHours?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -333,11 +414,18 @@ export type TournamentScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Tournament"> | string
   storeId?: Prisma.StringWithAggregatesFilter<"Tournament"> | string
   name?: Prisma.StringWithAggregatesFilter<"Tournament"> | string
+  slug?: Prisma.StringNullableWithAggregatesFilter<"Tournament"> | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Tournament"> | string | null
+  eventType?: Prisma.EnumEventTypeWithAggregatesFilter<"Tournament"> | $Enums.EventType
   startsAt?: Prisma.DateTimeWithAggregatesFilter<"Tournament"> | Date | string
+  registrationStartsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tournament"> | Date | string | null
+  registrationEndsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Tournament"> | Date | string | null
   maxParticipants?: Prisma.IntWithAggregatesFilter<"Tournament"> | number
   entryFeeCents?: Prisma.IntWithAggregatesFilter<"Tournament"> | number
   format?: Prisma.StringWithAggregatesFilter<"Tournament"> | string
+  requiresDeckList?: Prisma.BoolWithAggregatesFilter<"Tournament"> | boolean
+  deckListDeadline?: Prisma.DateTimeNullableWithAggregatesFilter<"Tournament"> | Date | string | null
+  paymentDeadlineHours?: Prisma.IntWithAggregatesFilter<"Tournament"> | number
   status?: Prisma.EnumTournamentStatusWithAggregatesFilter<"Tournament"> | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Tournament"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Tournament"> | Date | string
@@ -346,11 +434,18 @@ export type TournamentScalarWhereWithAggregatesInput = {
 export type TournamentCreateInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -362,11 +457,18 @@ export type TournamentUncheckedCreateInput = {
   id?: string
   storeId: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -376,11 +478,18 @@ export type TournamentUncheckedCreateInput = {
 export type TournamentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -392,11 +501,18 @@ export type TournamentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storeId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -407,11 +523,18 @@ export type TournamentCreateManyInput = {
   id?: string
   storeId: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -420,11 +543,18 @@ export type TournamentCreateManyInput = {
 export type TournamentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -434,11 +564,18 @@ export type TournamentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storeId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -458,11 +595,18 @@ export type TournamentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  eventType?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
+  registrationStartsAt?: Prisma.SortOrder
+  registrationEndsAt?: Prisma.SortOrder
   maxParticipants?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   format?: Prisma.SortOrder
+  requiresDeckList?: Prisma.SortOrder
+  deckListDeadline?: Prisma.SortOrder
+  paymentDeadlineHours?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -471,17 +615,25 @@ export type TournamentCountOrderByAggregateInput = {
 export type TournamentAvgOrderByAggregateInput = {
   maxParticipants?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
+  paymentDeadlineHours?: Prisma.SortOrder
 }
 
 export type TournamentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  eventType?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
+  registrationStartsAt?: Prisma.SortOrder
+  registrationEndsAt?: Prisma.SortOrder
   maxParticipants?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   format?: Prisma.SortOrder
+  requiresDeckList?: Prisma.SortOrder
+  deckListDeadline?: Prisma.SortOrder
+  paymentDeadlineHours?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -491,11 +643,18 @@ export type TournamentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   storeId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  eventType?: Prisma.SortOrder
   startsAt?: Prisma.SortOrder
+  registrationStartsAt?: Prisma.SortOrder
+  registrationEndsAt?: Prisma.SortOrder
   maxParticipants?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
   format?: Prisma.SortOrder
+  requiresDeckList?: Prisma.SortOrder
+  deckListDeadline?: Prisma.SortOrder
+  paymentDeadlineHours?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -504,6 +663,7 @@ export type TournamentMinOrderByAggregateInput = {
 export type TournamentSumOrderByAggregateInput = {
   maxParticipants?: Prisma.SortOrder
   entryFeeCents?: Prisma.SortOrder
+  paymentDeadlineHours?: Prisma.SortOrder
 }
 
 export type TournamentScalarRelationFilter = {
@@ -553,6 +713,14 @@ export type TournamentUncheckedUpdateManyWithoutStoreNestedInput = {
   deleteMany?: Prisma.TournamentScalarWhereInput | Prisma.TournamentScalarWhereInput[]
 }
 
+export type EnumEventTypeFieldUpdateOperationsInput = {
+  set?: $Enums.EventType
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
+}
+
 export type EnumTournamentStatusFieldUpdateOperationsInput = {
   set?: $Enums.TournamentStatus
 }
@@ -574,11 +742,18 @@ export type TournamentUpdateOneRequiredWithoutRegistrationsNestedInput = {
 export type TournamentCreateWithoutStoreInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -588,11 +763,18 @@ export type TournamentCreateWithoutStoreInput = {
 export type TournamentUncheckedCreateWithoutStoreInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -632,11 +814,18 @@ export type TournamentScalarWhereInput = {
   id?: Prisma.StringFilter<"Tournament"> | string
   storeId?: Prisma.StringFilter<"Tournament"> | string
   name?: Prisma.StringFilter<"Tournament"> | string
+  slug?: Prisma.StringNullableFilter<"Tournament"> | string | null
   description?: Prisma.StringNullableFilter<"Tournament"> | string | null
+  eventType?: Prisma.EnumEventTypeFilter<"Tournament"> | $Enums.EventType
   startsAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
+  registrationStartsAt?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
+  registrationEndsAt?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
   maxParticipants?: Prisma.IntFilter<"Tournament"> | number
   entryFeeCents?: Prisma.IntFilter<"Tournament"> | number
   format?: Prisma.StringFilter<"Tournament"> | string
+  requiresDeckList?: Prisma.BoolFilter<"Tournament"> | boolean
+  deckListDeadline?: Prisma.DateTimeNullableFilter<"Tournament"> | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFilter<"Tournament"> | number
   status?: Prisma.EnumTournamentStatusFilter<"Tournament"> | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Tournament"> | Date | string
@@ -645,11 +834,18 @@ export type TournamentScalarWhereInput = {
 export type TournamentCreateWithoutRegistrationsInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -660,11 +856,18 @@ export type TournamentUncheckedCreateWithoutRegistrationsInput = {
   id?: string
   storeId: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -689,11 +892,18 @@ export type TournamentUpdateToOneWithWhereWithoutRegistrationsInput = {
 export type TournamentUpdateWithoutRegistrationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -704,11 +914,18 @@ export type TournamentUncheckedUpdateWithoutRegistrationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   storeId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -717,11 +934,18 @@ export type TournamentUncheckedUpdateWithoutRegistrationsInput = {
 export type TournamentCreateManyStoreInput = {
   id?: string
   name: string
+  slug?: string | null
   description?: string | null
+  eventType?: $Enums.EventType
   startsAt: Date | string
+  registrationStartsAt?: Date | string | null
+  registrationEndsAt?: Date | string | null
   maxParticipants: number
   entryFeeCents: number
   format: string
+  requiresDeckList?: boolean
+  deckListDeadline?: Date | string | null
+  paymentDeadlineHours?: number
   status?: $Enums.TournamentStatus
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -730,11 +954,18 @@ export type TournamentCreateManyStoreInput = {
 export type TournamentUpdateWithoutStoreInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -744,11 +975,18 @@ export type TournamentUpdateWithoutStoreInput = {
 export type TournamentUncheckedUpdateWithoutStoreInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -758,11 +996,18 @@ export type TournamentUncheckedUpdateWithoutStoreInput = {
 export type TournamentUncheckedUpdateManyWithoutStoreInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventType?: Prisma.EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
   startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  registrationStartsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  registrationEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   entryFeeCents?: Prisma.IntFieldUpdateOperationsInput | number
   format?: Prisma.StringFieldUpdateOperationsInput | string
+  requiresDeckList?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deckListDeadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  paymentDeadlineHours?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumTournamentStatusFieldUpdateOperationsInput | $Enums.TournamentStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -803,11 +1048,18 @@ export type TournamentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   id?: boolean
   storeId?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
+  eventType?: boolean
   startsAt?: boolean
+  registrationStartsAt?: boolean
+  registrationEndsAt?: boolean
   maxParticipants?: boolean
   entryFeeCents?: boolean
   format?: boolean
+  requiresDeckList?: boolean
+  deckListDeadline?: boolean
+  paymentDeadlineHours?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -820,11 +1072,18 @@ export type TournamentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   storeId?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
+  eventType?: boolean
   startsAt?: boolean
+  registrationStartsAt?: boolean
+  registrationEndsAt?: boolean
   maxParticipants?: boolean
   entryFeeCents?: boolean
   format?: boolean
+  requiresDeckList?: boolean
+  deckListDeadline?: boolean
+  paymentDeadlineHours?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -835,11 +1094,18 @@ export type TournamentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   storeId?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
+  eventType?: boolean
   startsAt?: boolean
+  registrationStartsAt?: boolean
+  registrationEndsAt?: boolean
   maxParticipants?: boolean
   entryFeeCents?: boolean
   format?: boolean
+  requiresDeckList?: boolean
+  deckListDeadline?: boolean
+  paymentDeadlineHours?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -850,17 +1116,24 @@ export type TournamentSelectScalar = {
   id?: boolean
   storeId?: boolean
   name?: boolean
+  slug?: boolean
   description?: boolean
+  eventType?: boolean
   startsAt?: boolean
+  registrationStartsAt?: boolean
+  registrationEndsAt?: boolean
   maxParticipants?: boolean
   entryFeeCents?: boolean
   format?: boolean
+  requiresDeckList?: boolean
+  deckListDeadline?: boolean
+  paymentDeadlineHours?: boolean
   status?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TournamentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "name" | "description" | "startsAt" | "maxParticipants" | "entryFeeCents" | "format" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["tournament"]>
+export type TournamentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "storeId" | "name" | "slug" | "description" | "eventType" | "startsAt" | "registrationStartsAt" | "registrationEndsAt" | "maxParticipants" | "entryFeeCents" | "format" | "requiresDeckList" | "deckListDeadline" | "paymentDeadlineHours" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["tournament"]>
 export type TournamentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   store?: boolean | Prisma.StoreDefaultArgs<ExtArgs>
   registrations?: boolean | Prisma.Tournament$registrationsArgs<ExtArgs>
@@ -883,11 +1156,18 @@ export type $TournamentPayload<ExtArgs extends runtime.Types.Extensions.Internal
     id: string
     storeId: string
     name: string
+    slug: string | null
     description: string | null
+    eventType: $Enums.EventType
     startsAt: Date
+    registrationStartsAt: Date | null
+    registrationEndsAt: Date | null
     maxParticipants: number
     entryFeeCents: number
     format: string
+    requiresDeckList: boolean
+    deckListDeadline: Date | null
+    paymentDeadlineHours: number
     status: $Enums.TournamentStatus
     createdAt: Date
     updatedAt: Date
@@ -1319,11 +1599,18 @@ export interface TournamentFieldRefs {
   readonly id: Prisma.FieldRef<"Tournament", 'String'>
   readonly storeId: Prisma.FieldRef<"Tournament", 'String'>
   readonly name: Prisma.FieldRef<"Tournament", 'String'>
+  readonly slug: Prisma.FieldRef<"Tournament", 'String'>
   readonly description: Prisma.FieldRef<"Tournament", 'String'>
+  readonly eventType: Prisma.FieldRef<"Tournament", 'EventType'>
   readonly startsAt: Prisma.FieldRef<"Tournament", 'DateTime'>
+  readonly registrationStartsAt: Prisma.FieldRef<"Tournament", 'DateTime'>
+  readonly registrationEndsAt: Prisma.FieldRef<"Tournament", 'DateTime'>
   readonly maxParticipants: Prisma.FieldRef<"Tournament", 'Int'>
   readonly entryFeeCents: Prisma.FieldRef<"Tournament", 'Int'>
   readonly format: Prisma.FieldRef<"Tournament", 'String'>
+  readonly requiresDeckList: Prisma.FieldRef<"Tournament", 'Boolean'>
+  readonly deckListDeadline: Prisma.FieldRef<"Tournament", 'DateTime'>
+  readonly paymentDeadlineHours: Prisma.FieldRef<"Tournament", 'Int'>
   readonly status: Prisma.FieldRef<"Tournament", 'TournamentStatus'>
   readonly createdAt: Prisma.FieldRef<"Tournament", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Tournament", 'DateTime'>

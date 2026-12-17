@@ -34,21 +34,69 @@ enum TournamentStatus {
 enum RegistrationStatus {
   PENDING_PAYMENT
   CONFIRMED
+  WAITLIST
   CANCELLED
   EXPIRED
 }
 
-model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  platformRole PlatformRole?
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+enum EventType {
+  LEAGUE_CHALLENGE
+  LEAGUE_CUP
+  WEEKLY_LEAGUE
+  CASUAL
+  CUSTOM
+}
 
-  player           Player?
-  storeMemberships StoreMember[]
+enum PaymentStatus {
+  PENDING
+  UNDER_REVIEW
+  APPROVED
+  REJECTED
+  EXPIRED
+}
+
+enum DeckListStatus {
+  NOT_SUBMITTED
+  SUBMITTED
+  REPLACED
+}
+
+enum StoreStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+model User {
+  id              String        @id @default(uuid())
+  name            String
+  email           String        @unique
+  passwordHash    String
+  platformRole    PlatformRole?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  emailVerifiedAt DateTime?
+  deletedAt       DateTime?
+
+  player                 Player?
+  storeMemberships       StoreMember[]
+  refreshSessions        RefreshSession[]
+  deckListVersions       DeckListVersion[] @relation("DeckListVersionUploader")
+  passwordResetTokenHash String?
+  passwordResetExpiresAt DateTime?
+}
+
+model RefreshSession {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
 }
 
 model Player {
@@ -61,18 +109,25 @@ model Player {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user User @relation(fields: [userId], references: [id])
+  user          User                     @relation(fields: [userId], references: [id])
   registrations TournamentRegistration[]
 }
 
 model Store {
-  id          String        @id @default(uuid())
-  name        String
-  slug        String        @unique
-  description String?
-  createdAt   DateTime      @default(now())
-  members     StoreMember[]
-  tournaments Tournament[]
+  id              String        @id @default(uuid())
+  name            String
+  slug            String        @unique
+  description     String?
+  logoUrl         String?
+  address         String?
+  city            String?
+  state           String?
+  pixKey          String?
+  pixInstructions String?
+  status          StoreStatus   @default(ACTIVE)
+  createdAt       DateTime      @default(now())
+  members         StoreMember[]
+  tournaments     Tournament[]
 }
 
 model StoreMember {
@@ -90,19 +145,26 @@ model StoreMember {
 }
 
 model Tournament {
-  id              String           @id @default(uuid())
-  storeId         String
-  name            String
-  description     String?
-  startsAt        DateTime
-  maxParticipants Int
-  entryFeeCents   Int
-  format          String
-  status          TournamentStatus @default(DRAFT)
-  createdAt       DateTime         @default(now())
-  updatedAt       DateTime         @updatedAt
+  id                   String           @id @default(uuid())
+  storeId              String
+  name                 String
+  slug                 String?
+  description          String?
+  eventType            EventType        @default(CUSTOM)
+  startsAt             DateTime
+  registrationStartsAt DateTime?
+  registrationEndsAt   DateTime?
+  maxParticipants      Int
+  entryFeeCents        Int
+  format               String
+  requiresDeckList     Boolean          @default(false)
+  deckListDeadline     DateTime?
+  paymentDeadlineHours Int              @default(120)
+  status               TournamentStatus @default(DRAFT)
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
 
-  store         Store                   @relation(fields: [storeId], references: [id])
+  store         Store                    @relation(fields: [storeId], references: [id])
   registrations TournamentRegistration[]
 
   @@index([storeId, status, startsAt])
@@ -112,15 +174,105 @@ model TournamentRegistration {
   id                   String             @id @default(uuid())
   tournamentId         String
   playerId             String
+  firstNameSnapshot    String?
+  lastNameSnapshot     String?
+  birthYearSnapshot    Int?
+  playIdSnapshot       String?
   status               RegistrationStatus
   entryFeeCents        Int
   reservationExpiresAt DateTime?
+  paymentDeadline      DateTime?
   createdAt            DateTime           @default(now())
   updatedAt            DateTime           @updatedAt
 
   tournament Tournament @relation(fields: [tournamentId], references: [id])
   player     Player     @relation(fields: [playerId], references: [id])
+  payments   Payment[]
+  deckList   DeckList?
 
+  @@unique([tournamentId, playerId], map: "TournamentRegistration_tournamentPlayer_key")
   @@index([tournamentId, playerId, status])
   @@index([status, reservationExpiresAt])
+}
+
+model Payment {
+  id                String        @id @default(uuid())
+  registrationId    String
+  amountCents       Int
+  status            PaymentStatus @default(PENDING)
+  proofKey          String?
+  proofOriginalName String?
+  proofMimeType     String?
+  proofSize         Int?
+  reviewedAt        DateTime?
+  reviewedBy        String?
+  rejectionReason   String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  registration TournamentRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  reviews      PaymentReview[]
+
+  @@index([registrationId, status])
+}
+
+model PaymentReview {
+  id         String        @id @default(uuid())
+  paymentId  String
+  reviewerId String
+  status     PaymentStatus
+  reason     String?
+  createdAt  DateTime      @default(now())
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId, createdAt])
+}
+
+model DeckList {
+  id             String         @id @default(uuid())
+  registrationId String         @unique
+  fileKey        String
+  originalName   String
+  mimeType       String
+  fileSize       Int
+  status         DeckListStatus @default(SUBMITTED)
+  submittedAt    DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  registration TournamentRegistration @relation(fields: [registrationId], references: [id], onDelete: Cascade)
+  versions     DeckListVersion[]
+}
+
+model DeckListVersion {
+  id           String   @id @default(uuid())
+  deckListId   String
+  version      Int
+  fileKey      String
+  originalName String
+  mimeType     String
+  fileSize     Int
+  sha256       String?
+  uploadedById String?
+  createdAt    DateTime @default(now())
+
+  deckList   DeckList @relation(fields: [deckListId], references: [id], onDelete: Cascade)
+  uploadedBy User?    @relation("DeckListVersionUploader", fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@unique([deckListId, version])
+  @@index([deckListId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  storeId    String?
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([storeId, createdAt])
+  @@index([actorId, createdAt])
 }

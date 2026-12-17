@@ -45,6 +45,11 @@ export { Prisma }
  */
 export type User = Prisma.UserModel
 /**
+ * Model RefreshSession
+ * 
+ */
+export type RefreshSession = Prisma.RefreshSessionModel
+/**
  * Model Player
  * 
  */
@@ -69,3 +74,28 @@ export type Tournament = Prisma.TournamentModel
  * 
  */
 export type TournamentRegistration = Prisma.TournamentRegistrationModel
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = Prisma.PaymentModel
+/**
+ * Model PaymentReview
+ * 
+ */
+export type PaymentReview = Prisma.PaymentReviewModel
+/**
+ * Model DeckList
+ * 
+ */
+export type DeckList = Prisma.DeckListModel
+/**
+ * Model DeckListVersion
+ * 
+ */
+export type DeckListVersion = Prisma.DeckListVersionModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel

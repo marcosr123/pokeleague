@@ -40,8 +40,49 @@ export type TournamentStatus = (typeof TournamentStatus)[keyof typeof Tournament
 export const RegistrationStatus = {
   PENDING_PAYMENT: 'PENDING_PAYMENT',
   CONFIRMED: 'CONFIRMED',
+  WAITLIST: 'WAITLIST',
   CANCELLED: 'CANCELLED',
   EXPIRED: 'EXPIRED'
 } as const
 
 export type RegistrationStatus = (typeof RegistrationStatus)[keyof typeof RegistrationStatus]
+
+
+export const EventType = {
+  LEAGUE_CHALLENGE: 'LEAGUE_CHALLENGE',
+  LEAGUE_CUP: 'LEAGUE_CUP',
+  WEEKLY_LEAGUE: 'WEEKLY_LEAGUE',
+  CASUAL: 'CASUAL',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type EventType = (typeof EventType)[keyof typeof EventType]
+
+
+export const PaymentStatus = {
+  PENDING: 'PENDING',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const DeckListStatus = {
+  NOT_SUBMITTED: 'NOT_SUBMITTED',
+  SUBMITTED: 'SUBMITTED',
+  REPLACED: 'REPLACED'
+} as const
+
+export type DeckListStatus = (typeof DeckListStatus)[keyof typeof DeckListStatus]
+
+
+export const StoreStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED'
+} as const
+
+export type StoreStatus = (typeof StoreStatus)[keyof typeof StoreStatus]

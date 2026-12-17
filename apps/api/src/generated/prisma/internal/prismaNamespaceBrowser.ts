@@ -52,11 +52,17 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  RefreshSession: 'RefreshSession',
   Player: 'Player',
   Store: 'Store',
   StoreMember: 'StoreMember',
   Tournament: 'Tournament',
-  TournamentRegistration: 'TournamentRegistration'
+  TournamentRegistration: 'TournamentRegistration',
+  Payment: 'Payment',
+  PaymentReview: 'PaymentReview',
+  DeckList: 'DeckList',
+  DeckListVersion: 'DeckListVersion',
+  AuditLog: 'AuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,10 +88,26 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   platformRole: 'platformRole',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  emailVerifiedAt: 'emailVerifiedAt',
+  deletedAt: 'deletedAt',
+  passwordResetTokenHash: 'passwordResetTokenHash',
+  passwordResetExpiresAt: 'passwordResetExpiresAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const RefreshSessionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type RefreshSessionScalarFieldEnum = (typeof RefreshSessionScalarFieldEnum)[keyof typeof RefreshSessionScalarFieldEnum]
 
 
 export const PlayerScalarFieldEnum = {
@@ -107,6 +129,13 @@ export const StoreScalarFieldEnum = {
   name: 'name',
   slug: 'slug',
   description: 'description',
+  logoUrl: 'logoUrl',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  pixKey: 'pixKey',
+  pixInstructions: 'pixInstructions',
+  status: 'status',
   createdAt: 'createdAt'
 } as const
 
@@ -128,11 +157,18 @@ export const TournamentScalarFieldEnum = {
   id: 'id',
   storeId: 'storeId',
   name: 'name',
+  slug: 'slug',
   description: 'description',
+  eventType: 'eventType',
   startsAt: 'startsAt',
+  registrationStartsAt: 'registrationStartsAt',
+  registrationEndsAt: 'registrationEndsAt',
   maxParticipants: 'maxParticipants',
   entryFeeCents: 'entryFeeCents',
   format: 'format',
+  requiresDeckList: 'requiresDeckList',
+  deckListDeadline: 'deckListDeadline',
+  paymentDeadlineHours: 'paymentDeadlineHours',
   status: 'status',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -145,14 +181,95 @@ export const TournamentRegistrationScalarFieldEnum = {
   id: 'id',
   tournamentId: 'tournamentId',
   playerId: 'playerId',
+  firstNameSnapshot: 'firstNameSnapshot',
+  lastNameSnapshot: 'lastNameSnapshot',
+  birthYearSnapshot: 'birthYearSnapshot',
+  playIdSnapshot: 'playIdSnapshot',
   status: 'status',
   entryFeeCents: 'entryFeeCents',
   reservationExpiresAt: 'reservationExpiresAt',
+  paymentDeadline: 'paymentDeadline',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type TournamentRegistrationScalarFieldEnum = (typeof TournamentRegistrationScalarFieldEnum)[keyof typeof TournamentRegistrationScalarFieldEnum]
+
+
+export const PaymentScalarFieldEnum = {
+  id: 'id',
+  registrationId: 'registrationId',
+  amountCents: 'amountCents',
+  status: 'status',
+  proofKey: 'proofKey',
+  proofOriginalName: 'proofOriginalName',
+  proofMimeType: 'proofMimeType',
+  proofSize: 'proofSize',
+  reviewedAt: 'reviewedAt',
+  reviewedBy: 'reviewedBy',
+  rejectionReason: 'rejectionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+export const PaymentReviewScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  reviewerId: 'reviewerId',
+  status: 'status',
+  reason: 'reason',
+  createdAt: 'createdAt'
+} as const
+
+export type PaymentReviewScalarFieldEnum = (typeof PaymentReviewScalarFieldEnum)[keyof typeof PaymentReviewScalarFieldEnum]
+
+
+export const DeckListScalarFieldEnum = {
+  id: 'id',
+  registrationId: 'registrationId',
+  fileKey: 'fileKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  status: 'status',
+  submittedAt: 'submittedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DeckListScalarFieldEnum = (typeof DeckListScalarFieldEnum)[keyof typeof DeckListScalarFieldEnum]
+
+
+export const DeckListVersionScalarFieldEnum = {
+  id: 'id',
+  deckListId: 'deckListId',
+  version: 'version',
+  fileKey: 'fileKey',
+  originalName: 'originalName',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  sha256: 'sha256',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type DeckListVersionScalarFieldEnum = (typeof DeckListVersionScalarFieldEnum)[keyof typeof DeckListVersionScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  storeId: 'storeId',
+  actorId: 'actorId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -161,6 +278,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -177,4 +302,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
