@@ -3,7 +3,17 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "implicitDependencies": ["api"],
   "projectType": "application",
+  "tags": ["scope:api-e2e", "type:e2e"],
   "targets": {
+    "integration": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["api:build"],
+      "cache": false,
+      "options": {
+        "cwd": "apps/api-e2e",
+        "command": "node src/support/run-integration.cjs"
+      }
+    },
     "e2e": {
       "command": "jest --passWithNoTests",
       "options": {
