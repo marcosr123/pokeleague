@@ -74,6 +74,21 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
       }
     }
   });
+  let shuttingDown = false;
+  const shutdown = () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    server.close((error) => {
+      if (error) {
+        console.error('Failed to close the web server:', error);
+        process.exitCode = 1;
+        return;
+      }
+      console.log('Web server closed.');
+    });
+  };
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
 }
 
 /**

@@ -1,2 +1,85 @@
-<app-nx-welcome></app-nx-welcome>
-<router-outlet></router-outlet>
+<header class="topbar">
+  <a class="brand" routerLink="/" aria-label="PokéLeague início">
+    <span class="brand-mark">P</span>
+    <span class="brand-copy">
+      <strong>PokéLeague</strong>
+      <small>COMPETE. CONNECT. CONQUER.</small>
+    </span>
+  </a>
+
+  <div class="topbar-actions">
+    <ng-container *ngIf="session.user() as user; else guestActions">
+      <span class="muted topbar-user">{{ user.name }}</span>
+      <button class="button button-quiet" type="button" (click)="logout()">Sair</button>
+    </ng-container>
+    <ng-template #guestActions>
+      <a class="button button-quiet" routerLink="/entrar">Entrar</a>
+    </ng-template>
+  </div>
+</header>
+
+<div class="workspace" [class.auth-workspace]="isAuthRoute">
+  <aside class="sidebar" aria-label="Navegação principal" *ngIf="!isAuthRoute">
+    <ng-container *ngIf="session.user() as user; else signedOut">
+      <div class="area-switch" aria-label="Alternar área">
+        <a
+          *ngIf="user.player"
+          routerLink="/jogador/visao-geral"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >Jogador</a
+        >
+        <a
+          routerLink="/loja/dashboard"
+          routerLinkActive="active"
+          ariaCurrentWhenActive="page"
+          >Lojas</a
+        >
+      </div>
+
+      <label class="store-picker" *ngIf="isStoreArea && session.stores().length > 1">
+        <span>LOJA ATIVA</span>
+        <select [value]="session.activeStoreId()" (change)="selectStore($event)">
+          <option *ngFor="let store of session.stores()" [value]="store.id">
+            {{ store.name }}
+          </option>
+        </select>
+      </label>
+
+      <p class="sidebar-label">
+        {{ isStoreArea ? 'PAINEL DA LOJA' : 'ESPAÇO DO JOGADOR' }}
+      </p>
+      <nav class="side-nav">
+        <a
+          *ngFor="let item of navigation"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="avatar">{{ user.name.slice(0, 1).toUpperCase() }}</span>
+        <span><strong>{{ user.name }}</strong><small>{{ user.email }}</small></span>
+      </div>
+    </ng-container>
+    <ng-template #signedOut>
+      <p class="sidebar-label">POKÉLEAGUE</p>
+      <a class="button button-primary full-button" routerLink="/entrar">
+        Entrar na plataforma
+      </a>
+    </ng-template>
+  </aside>
+
+  <main class="main-content" [class.auth-main]="isAuthRoute">
+    <div class="notice error-notice" *ngIf="session.message()" role="alert">
+      {{ session.message() }}
+      <button class="text-button" type="button" (click)="session.clearMessage()">
+        Fechar
+      </button>
+    </div>
+    <router-outlet></router-outlet>
+  </main>
+</div>
