@@ -1,109 +1,71 @@
-# New Nx Repository
+# PokéLeague
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+PokéLeague is an Nx monorepo for managing Pokémon TCG leagues and tournaments. It contains a NestJS API, an Angular SSR web application, PostgreSQL/Prisma persistence, and Jest/Cypress test projects.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Quick start
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/docs/technologies/typescript/introduction?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+### Local development
 
-🚀 If you haven't connected to Nx Cloud yet, [complete your setup here](https://cloud.nx.app/get-started). Get faster builds with remote caching, distributed task execution, and self-healing CI. [See how your workspace can benefit](#nx-cloud).
+1. Copy `.env.example` to `.env` and set a local `JWT_SECRET`.
+2. Install dependencies and start PostgreSQL:
 
-## Generate a library
+   ```powershell
+   npm ci
+   docker compose up -d postgres
+   ```
 
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
+3. Validate Prisma, apply existing migrations, and generate the client:
+
+   ```powershell
+   npm exec -- prisma validate
+   npm exec -- prisma migrate deploy
+   npm exec -- prisma generate
+   ```
+
+4. In separate terminals, start the API and web app:
+
+   ```powershell
+   npm exec -- nx run api:serve
+   npm exec -- nx run web:serve
+   ```
+
+The API is at `http://localhost:3000/api`, Swagger at `http://localhost:3000/docs`, and the web app at `http://localhost:4200`.
+
+### Full Docker stack
+
+Copy `.env.example` to `.env`, then run:
+
+```powershell
+docker compose --profile migrate run --rm migrate
+docker compose up -d --build
 ```
 
-## Run tasks
+The frontend is served through the gateway at `http://localhost:4200`; the API is also available directly at `http://localhost:3000/api`. The existing PostgreSQL volume remains `pokeleague_data`.
 
-To build the library use:
+## Guides
 
-```sh
-npx nx run pkg1:build
+- [Local installation, environment variables, migrations, and tests](docs/development.md)
+- [Architecture and security boundaries](docs/architecture.md)
+- [Production deployment](docs/deployment.md)
+- [Backup and restore](docs/backup-restore.md)
+- [Privacy and LGPD operational considerations](docs/privacy-lgpd.md)
+
+## Quality commands
+
+```powershell
+npm exec -- nx run-many -t lint --all
+npm exec -- nx run-many -t test -p api web
+npm exec -- nx run api-e2e:integration
+npm exec -- nx run api:build
+npm exec -- nx run web:build:production
+npm exec -- nx run-many -t typecheck -p api-e2e web-e2e
+npm exec -- nx run web-e2e:e2e --configuration=production
 ```
 
-To run any task with Nx use:
+The PostgreSQL integration runner provisions a uniquely named `pokeleague_it_*` database from `DATABASE_URL`, verifies its identity before migrations and cleanup, then removes only that isolated database. The configured database account therefore needs `CREATE DATABASE` permission. Never point it at a production system.
 
-```sh
-npx nx run <project-name>:<target>
-```
+## Production readiness
 
-These targets are either [inferred automatically](https://nx.dev/docs/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+The production Compose file is a deployment template, not an automated deploy. It uses separate named volumes (`pokeleague_production_data` and `pokeleague_production_storage`), keeps PostgreSQL private to the Compose network, and requires explicit production environment values. See [the deployment guide](docs/deployment.md) before use.
 
-[More about running tasks in the docs &raquo;](https://nx.dev/docs/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Versioning and releasing
-
-To version and release the library use
-
-```
-npx nx release
-```
-
-Pass `--dry-run` to see what would happen without actually releasing the library.
-
-[Learn more about Nx release &raquo;](https://nx.dev/docs/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Keep TypeScript project references up to date
-
-Nx automatically updates TypeScript [project references](https://www.typescriptlang.org/docs/handbook/project-references.html) in `tsconfig.json` files to ensure they remain accurate based on your project dependencies (`import` or `require` statements). This sync is automatically done when running tasks such as `build` or `typecheck`, which require updated references to function correctly.
-
-To manually trigger the process to sync the project graph dependencies information to the TypeScript project references, run the following command:
-
-```sh
-npx nx sync
-```
-
-You can enforce that the TypeScript project references are always in the correct state when running in CI by adding a step to your CI job configuration that runs the following command:
-
-```sh
-npx nx sync:check
-```
-
-[Learn more about nx sync](https://nx.dev/reference/nx-commands#sync)
-
-## Nx Cloud
-
-Nx Cloud ensures a [fast and scalable CI](https://nx.dev/nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/docs/features/ci-features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/docs/features/ci-features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/docs/features/ci-features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/docs/features/ci-features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Set up CI (non-Github Actions CI)
-
-**Note:** This is only required if your CI provider is not GitHub Actions.
-
-Use the following command to configure a CI workflow for your workspace:
-
-```sh
-npx nx g ci-workflow
-```
-
-[Learn more about Nx on CI](https://nx.dev/docs/features/ci-features?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Install Nx Console
-
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
-
-[Install Nx Console &raquo;](https://nx.dev/docs/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## 🔗 Learn More
-
-- [Nx Documentation](https://nx.dev/docs)
-- [Crafting Your Workspace Tutorial](https://nx.dev/docs/getting-started/tutorials/crafting-your-workspace)
-- [Module Boundaries](https://nx.dev/docs/features/enforce-module-boundaries)
-- [Releasing Packages](https://nx.dev/docs/features/manage-releases)
-- [Nx Plugins](https://nx.dev/docs/concepts/nx-plugins)
-- [Nx Cloud](https://nx.dev/nx-cloud)
-
-## 💬 Community
-
-Join the Nx community:
-
-- [Discord](https://go.nx.dev/community)
-- [X (Twitter)](https://twitter.com/nxdevtools)
-- [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [YouTube](https://www.youtube.com/@nxdevtools)
-- [Blog](https://nx.dev/blog)
+S3/R2 behavior is covered with mocked provider tests, but no real provider credentials were available for end-to-end validation. Dependency audit findings and other production limitations must be reviewed before launch.
