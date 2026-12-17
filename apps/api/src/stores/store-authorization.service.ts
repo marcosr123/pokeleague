@@ -9,6 +9,14 @@ export class StoreAuthorizationService {
     userId: string,
     allowedRoles: readonly StoreRole[],
   ): Promise<void> {
+    const actor = await tx.user.findUnique({
+      where: { id: userId },
+      select: { platformRole: true },
+    });
+    if (actor?.platformRole === PlatformRole.PLATFORM_ADMIN) {
+      return;
+    }
+
     const store = await tx.store.findUnique({
       where: { id: storeId },
       select: {

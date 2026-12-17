@@ -4,7 +4,13 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma, StoreRole } from '../generated/prisma/client.js';
+import {
+  PlatformRole,
+  PaymentStatus,
+  Prisma,
+  StoreRole,
+  TournamentStatus,
+} from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service';
 import { StoreAuthorizationService } from './store-authorization.service';
 import { CreateStoreMemberDto } from './dto/create-store-member.dto';
@@ -19,6 +25,37 @@ export class StoresService {
     private readonly storeAuthorization: StoreAuthorizationService,
   ) {}
 
+  async dashboard(storeId: string, userId: string) {
+    return this.prisma.$transaction(async (tx) => {
+      await this.storeAuthorization.assertMembershipRole(tx, storeId, userId, [
+        StoreRole.STORE_OWNER, StoreRole.STORE_ORGANIZER, StoreRole.STORE_FINANCE, StoreRole.STORE_JUDGE,
+      ]);
+      const actor = await tx.user.findUnique({ where: { id: userId }, select: { platformRole: true } });
+      const isAdmin = actor?.platformRole === PlatformRole.PLATFORM_ADMIN;
+      const membership = isAdmin ? null : await tx.storeMember.findUnique({
+        where: { storeId_userId: { storeId, userId } }, select: { role: true },
+      });
+      const role = membership?.role;
+      const canViewDrafts = isAdmin || role === StoreRole.STORE_OWNER || role === StoreRole.STORE_ORGANIZER;
+      const canViewFinances = isAdmin || role === StoreRole.STORE_OWNER || role === StoreRole.STORE_FINANCE;
+      const canViewDecks = isAdmin || role === StoreRole.STORE_OWNER || role === StoreRole.STORE_ORGANIZER || role === StoreRole.STORE_JUDGE;
+      const tournament = { storeId, ...(canViewDrafts ? {} : { status: { not: TournamentStatus.DRAFT } }) };
+      const participantCount = await tx.tournamentRegistration.count({ where: { tournament } });
+      const payments = canViewFinances ? await tx.tournamentRegistration.findMany({
+        where: { tournament, payments: { some: {} } },
+        select: { payments: { orderBy: { createdAt: 'desc' }, take: 1, select: { status: true } } },
+      }) : null;
+      const deckListCount = canViewDecks
+        ? await tx.deckList.count({ where: { registration: { tournament } } })
+        : null;
+      return {
+        participantCount,
+        ...(payments ? { pendingPayments: payments.filter((row) => row.payments[0]?.status === PaymentStatus.UNDER_REVIEW).length } : {}),
+        ...(deckListCount !== null ? { deckListCount } : {}),
+      };
+    });
+  }
+
   async create(dto: CreateStoreDto, userId: string) {
     try {
       return await this.prisma.$transaction(async (tx) => {
@@ -27,6 +64,13 @@ export class StoresService {
             name: dto.name.trim(),
             slug: dto.slug,
             description: dto.description,
+            logoUrl: dto.logoUrl,
+            address: dto.address,
+            city: dto.city,
+            state: dto.state?.toUpperCase(),
+            pixKey: dto.pixKey,
+            pixInstructions: dto.pixInstructions,
+            status: dto.status,
           },
           select: this.storeSelect,
         });
@@ -36,6 +80,15 @@ export class StoresService {
             storeId: store.id,
             userId,
             role: StoreRole.STORE_OWNER,
+          },
+        });
+        await tx.auditLog.create({
+          data: {
+            storeId: store.id,
+            actorId: userId,
+            action: 'STORE_CREATED',
+            entityType: 'STORE',
+            entityId: store.id,
           },
         });
 
@@ -53,31 +106,137 @@ export class StoresService {
     }
   }
 
-  findAll() {
-    return this.prisma.store.findMany({
-      select: this.storeSelect,
+  async findAll(userId: string) {
+    const actor = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { platformRole: true },
+    });
+    if (!actor) {
+      throw new NotFoundException('Usuário não encontrado.');
+    }
+
+    const isPlatformAdmin = actor.platformRole === PlatformRole.PLATFORM_ADMIN;
+    const stores = await this.prisma.store.findMany({
+      where: isPlatformAdmin
+        ? undefined
+        : { members: { some: { userId } } },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        description: true,
+        logoUrl: true,
+        address: true,
+        city: true,
+        state: true,
+        pixKey: true,
+        pixInstructions: true,
+        status: true,
+        createdAt: true,
+        members: {
+          where: { userId },
+          select: { role: true },
+        },
+      },
       orderBy: { name: 'asc' },
+    });
+
+    return stores.map(({ members, ...store }) => {
+      const memberRole = members[0]?.role ?? null;
+      const canViewFinancialSettings =
+        isPlatformAdmin ||
+        memberRole === StoreRole.STORE_OWNER ||
+        memberRole === StoreRole.STORE_FINANCE;
+
+      if (canViewFinancialSettings) {
+        return { ...store, memberRole };
+      }
+
+      const { pixKey: _pixKey, pixInstructions: _pixInstructions, ...safeStore } =
+        store;
+      return { ...safeStore, memberRole };
     });
   }
 
-  async findOne(storeId: string) {
-    const store = await this.prisma.store.findUnique({
-      where: { id: storeId },
-      select: this.storeSelect,
+  async findOne(storeId: string, userId: string) {
+    return this.runStoreTransaction(async (tx) => {
+      await this.storeAuthorization.assertMembershipRole(
+        tx,
+        storeId,
+        userId,
+        [
+          StoreRole.STORE_OWNER,
+          StoreRole.STORE_ORGANIZER,
+          StoreRole.STORE_FINANCE,
+          StoreRole.STORE_JUDGE,
+        ],
+      );
+
+      const store = await tx.store.findUnique({
+        where: { id: storeId },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          description: true,
+          logoUrl: true,
+          address: true,
+          city: true,
+          state: true,
+          pixKey: true,
+          pixInstructions: true,
+          status: true,
+          createdAt: true,
+          members: {
+            where: { userId },
+            select: { role: true },
+          },
+        },
+      });
+
+      if (!store) {
+        throw new NotFoundException('Loja não encontrada.');
+      }
+
+      const actor = await tx.user.findUnique({
+        where: { id: userId },
+        select: { platformRole: true },
+      });
+      const canViewFinancialSettings =
+        actor?.platformRole === PlatformRole.PLATFORM_ADMIN ||
+        store.members.some(
+          ({ role }) =>
+            role === StoreRole.STORE_OWNER ||
+            role === StoreRole.STORE_FINANCE,
+        );
+
+      const { members, ...storeData } = store;
+      const memberRole = members[0]?.role ?? null;
+      if (canViewFinancialSettings) {
+        return { ...storeData, memberRole };
+      }
+
+      const {
+        pixKey: _pixKey,
+        pixInstructions: _pixInstructions,
+        ...safeStore
+      } = storeData;
+      return { ...safeStore, memberRole };
     });
-
-    if (!store) {
-      throw new NotFoundException('Loja não encontrada.');
-    }
-
-    return store;
   }
 
   async update(storeId: string, userId: string, dto: UpdateStoreDto) {
     if (
       dto.name === undefined &&
       dto.slug === undefined &&
-      dto.description === undefined
+      dto.description === undefined &&
+      dto.logoUrl === undefined &&
+      dto.address === undefined &&
+      dto.city === undefined &&
+      dto.state === undefined &&
+      dto.pixKey === undefined &&
+      dto.pixInstructions === undefined &&
+      dto.status === undefined
     ) {
       throw new BadRequestException('Informe ao menos um campo para atualizar.');
     }
@@ -91,15 +250,33 @@ export class StoresService {
           [StoreRole.STORE_OWNER],
         );
 
-        return tx.store.update({
+        const updated = await tx.store.update({
           where: { id: storeId },
           data: {
             name: dto.name?.trim(),
             slug: dto.slug,
             description: dto.description,
+            logoUrl: dto.logoUrl,
+            address: dto.address,
+            city: dto.city,
+            state: dto.state?.toUpperCase(),
+            pixKey: dto.pixKey,
+            pixInstructions: dto.pixInstructions,
+            status: dto.status,
           },
           select: this.storeSelect,
         });
+        await tx.auditLog.create({
+          data: {
+            storeId,
+            actorId: userId,
+            action: 'STORE_UPDATED',
+            entityType: 'STORE',
+            entityId: storeId,
+            metadata: dto as unknown as Prisma.InputJsonObject,
+          },
+        });
+        return updated;
       },
       'Este slug já está cadastrado.',
     );
@@ -133,6 +310,39 @@ export class StoresService {
     });
   }
 
+  findMemberCandidate(storeId: string, actorUserId: string, email: string) {
+    return this.runStoreTransaction(async (tx) => {
+      await this.storeAuthorization.assertMembershipRole(
+        tx,
+        storeId,
+        actorUserId,
+        [StoreRole.STORE_OWNER],
+      );
+      const user = await tx.user.findUnique({
+        where: { email: email.toLowerCase() },
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          deletedAt: true,
+          storeMemberships: {
+            where: { storeId },
+            select: { id: true },
+          },
+        },
+      });
+      if (!user || user.deletedAt) {
+        throw new NotFoundException('Conta ativa não encontrada.');
+      }
+      return {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        alreadyMember: user.storeMemberships.length > 0,
+      };
+    });
+  }
+
   addMember(
     storeId: string,
     actorUserId: string,
@@ -155,7 +365,7 @@ export class StoresService {
           throw new NotFoundException('Usuário não encontrado.');
         }
 
-        return tx.storeMember.create({
+        const member = await tx.storeMember.create({
           data: {
             storeId,
             userId: dto.userId,
@@ -163,6 +373,17 @@ export class StoresService {
           },
           select: this.storeMemberSelect,
         });
+        await tx.auditLog.create({
+          data: {
+            storeId,
+            actorId: actorUserId,
+            action: 'STORE_MEMBER_ADDED',
+            entityType: 'STORE_MEMBER',
+            entityId: member.id,
+            metadata: { role: dto.role, memberUserId: dto.userId },
+          },
+        });
+        return member;
       },
       'Este usuário já é membro da loja.',
     );
@@ -197,11 +418,22 @@ export class StoresService {
         await this.ensureAnotherOwnerExists(tx, storeId);
       }
 
-      return tx.storeMember.update({
+      const updated = await tx.storeMember.update({
         where: { id: memberId },
         data: { role: dto.role },
         select: this.storeMemberSelect,
       });
+      await tx.auditLog.create({
+        data: {
+          storeId,
+          actorId: actorUserId,
+          action: 'STORE_MEMBER_ROLE_UPDATED',
+          entityType: 'STORE_MEMBER',
+          entityId: memberId,
+          metadata: { role: dto.role },
+        },
+      });
+      return updated;
     });
   }
 
@@ -226,9 +458,35 @@ export class StoresService {
         await this.ensureAnotherOwnerExists(tx, storeId);
       }
 
-      return tx.storeMember.delete({
+      const removed = await tx.storeMember.delete({
         where: { id: memberId },
         select: this.storeMemberSelect,
+      });
+      await tx.auditLog.create({
+        data: {
+          storeId,
+          actorId: actorUserId,
+          action: 'STORE_MEMBER_REMOVED',
+          entityType: 'STORE_MEMBER',
+          entityId: memberId,
+        },
+      });
+      return removed;
+    });
+  }
+
+  findAuditLogs(storeId: string, actorUserId: string) {
+    return this.runStoreTransaction(async (tx) => {
+      await this.storeAuthorization.assertMembershipRole(
+        tx,
+        storeId,
+        actorUserId,
+        [StoreRole.STORE_OWNER],
+      );
+      return tx.auditLog.findMany({
+        where: { storeId },
+        orderBy: { createdAt: 'desc' },
+        take: 100,
       });
     });
   }
@@ -238,6 +496,13 @@ export class StoresService {
     name: true,
     slug: true,
     description: true,
+    logoUrl: true,
+    address: true,
+    city: true,
+    state: true,
+    pixKey: true,
+    pixInstructions: true,
+    status: true,
     createdAt: true,
   } satisfies Prisma.StoreSelect;
 

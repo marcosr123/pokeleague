@@ -31,6 +31,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         name: true,
         email: true,
         platformRole: true,
+        deletedAt: true,
         player: {
           select: {
             id: true,
@@ -43,10 +44,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       },
     });
 
-    if (!user) {
+    if (!user || user.deletedAt) {
       throw new UnauthorizedException();
     }
 
-    return user;
+    const { deletedAt: _deletedAt, ...authenticatedUser } = user;
+    return authenticatedUser;
   }
 }

@@ -10,6 +10,8 @@ export class HealthController {
     return {
       status: 'ok',
       application: 'PokéLeague API',
+      timestamp: new Date().toISOString(),
+      uptimeSeconds: Math.round(process.uptime()),
     };
   }
 

@@ -6,10 +6,11 @@ import { RegistrationExpiryService } from './registration-expiry.service';
 import { RegistrationsService } from './registrations.service';
 import { TournamentsController } from './tournaments.controller';
 import { TournamentsService } from './tournaments.service';
+import { PublicTournamentsController } from './public-tournaments.controller';
 
 @Module({
   imports: [AuthModule, PrismaModule, StoresModule],
-  controllers: [TournamentsController],
+  controllers: [TournamentsController, PublicTournamentsController],
   providers: [
     TournamentsService,
     RegistrationsService,

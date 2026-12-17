@@ -4,10 +4,13 @@ import {
   Get,
   Param,
   ParseUUIDPipe,
+  ParseEnumPipe,
   Patch,
   Post,
+  Query,
   UseGuards,
 } from '@nestjs/common';
+import { RegistrationStatus } from '../generated/prisma/enums.js';
 import { AuthenticatedUser } from '../auth/interfaces/authenticated-user.interface';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -36,6 +39,14 @@ export class TournamentsController {
   @Get()
   findAll() {
     return this.tournamentsService.findAll();
+  }
+
+  @Get('store/:storeId')
+  findForStore(
+    @Param('storeId', ParseUUIDPipe) storeId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.tournamentsService.findForStore(storeId, user.id);
   }
 
   @Get(':id')
@@ -70,5 +81,34 @@ export class TournamentsController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.registrationsService.register(tournamentId, user.id);
+  }
+
+  @Get(':id/participants')
+  participants(
+    @Param('id', ParseUUIDPipe) tournamentId: string,
+    @CurrentUser() user: AuthenticatedUser,
+    @Query(
+      'status',
+      new ParseEnumPipe(RegistrationStatus, { optional: true }),
+    )
+    status?: RegistrationStatus,
+  ) {
+    return this.tournamentsService.findParticipants(tournamentId, user.id, status);
+  }
+
+  @Get('/registrations/:id')
+  getRegistration(
+    @Param('id', ParseUUIDPipe) registrationId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.registrationsService.findOne(registrationId, user.id);
+  }
+
+  @Post('/registrations/:id/cancel')
+  cancelRegistration(
+    @Param('id', ParseUUIDPipe) registrationId: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.registrationsService.cancel(registrationId, user.id);
   }
 }
