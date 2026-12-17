@@ -23,6 +23,11 @@ node_modules
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+.env
+.env.*
+!.env.example
+!.env.production.example
+private-storage/
 
 # misc
 /.sass-cache
@@ -49,3 +54,5 @@ Thumbs.db
 .nx/self-healing
 .nx/migrate-runs
 .angular
+
+/generated/prisma
