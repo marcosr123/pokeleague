@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+dist
+coverage
+.nx
+.angular
+private-storage
+apps/api/src/generated/prisma
+apps/api-e2e/dist
+apps/web-e2e/dist
+cypress/videos
+cypress/screenshots
+*.log

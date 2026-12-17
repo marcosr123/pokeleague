@@ -4,34 +4,69 @@ on:
   push:
     branches:
       - main
+      - homologacao
   pull_request:
 
 permissions:
-  actions: read
   contents: read
 
 jobs:
-  main:
+  quality:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: pokeleague
+          POSTGRES_PASSWORD: pokeleague_ci
+          POSTGRES_DB: pokeleague
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U pokeleague -d pokeleague"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    env:
+      CI: true
+      NX_DAEMON: false
+      NX_NO_CLOUD: true
+      DATABASE_URL: postgresql://pokeleague:pokeleague_ci@localhost:5432/pokeleague?schema=public
+
     steps:
       - uses: actions/checkout@v5
         with:
-          filter: tree:0
-          fetch-depth: 0
+          fetch-depth: 1
 
-      # This enables task distribution via Nx Cloud
-      # Run this command as early as possible, before dependencies are installed
-      # Learn more at https://nx.dev/docs/reference/nx-cloud-cli#npx-nxcloud-startcirun
-      - run: npx nx start-ci-run --distribute-on="3 linux-medium-js" --stop-agents-after="e2e"
-
-      # Cache node_modules
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-          cache: 'npm'
+          cache: npm
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-      # Prepend any command with "nx record --" to record its logs to Nx Cloud
-      - run: npx nx record -- npx nx format:check --base="remotes/origin/main"
-      - run: npx nx run-many -t lint test build typecheck e2e
+      - name: Validate Prisma schema and generate client
+        run: |
+          npm exec -- prisma validate
+          npm exec -- prisma generate
+
+      - name: Lint
+        run: npm exec -- nx run-many -t lint --all --parallel=2
+
+      - name: Unit tests
+        run: npm exec -- nx run-many -t test -p api web --parallel=2
+
+      - name: PostgreSQL integration tests
+        run: npm exec -- nx run api-e2e:integration
+
+      - name: Build API and Angular
+        run: |
+          npm exec -- nx run api:build
+          npm exec -- nx run web:build:production
+
+      - name: Typecheck E2E projects
+        run: npm exec -- nx run-many -t typecheck -p api-e2e web-e2e --parallel=2
+
+      - name: Cypress E2E
+        run: npm exec -- nx run web-e2e:e2e --configuration=production
