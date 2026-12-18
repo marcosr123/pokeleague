@@ -156,11 +156,12 @@ describe('PlayerPage', () => {
     };
     const fixture = TestBed.createComponent(PlayerPage);
     fixture.componentInstance.registrations = [registration];
-    fixture.componentInstance.selectedTournament = tournament;
     fixture.detectChanges();
 
     expect(fixture.nativeElement.querySelector('.payment-player-card').textContent).toContain('15.00');
-    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain('15.00');
+    fixture.componentInstance.openDetails(tournament);
+    fixture.detectChanges();
+    expect(document.querySelector('[role="dialog"]')?.textContent).toContain('15.00');
 
     const card = TestBed.createComponent(TournamentCardComponent);
     card.componentInstance.tournament = tournament;

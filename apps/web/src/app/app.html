@@ -1,85 +1,138 @@
-<header class="topbar">
-  <a class="brand" routerLink="/" aria-label="PokéLeague início">
-    <span class="brand-mark">P</span>
-    <span class="brand-copy">
-      <strong>PokéLeague</strong>
-      <small>COMPETE. CONNECT. CONQUER.</small>
-    </span>
-  </a>
+<mat-toolbar class="topbar" role="banner">
+  <div class="topbar-brand">
+    <button
+      *ngIf="!isAuthRoute"
+      class="mobile-nav-toggle"
+      mat-icon-button
+      type="button"
+      [attr.aria-label]="mobileNavOpen() ? 'Fechar navegação' : 'Abrir navegação'"
+      aria-controls="main-navigation"
+      [attr.aria-expanded]="mobileNavOpen()"
+      (click)="mobileNavOpen.set(!mobileNavOpen())"
+    >
+      <mat-icon aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+          <path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" />
+        </svg>
+      </mat-icon>
+    </button>
+    <a class="brand" routerLink="/" aria-label="PokéLeague início">
+      <span class="brand-mark">P</span>
+      <span class="brand-copy">
+        <strong>PokéLeague</strong>
+        <small>COMPETE. CONNECT. CONQUER.</small>
+      </span>
+    </a>
+  </div>
 
   <div class="topbar-actions">
     <ng-container *ngIf="session.user() as user; else guestActions">
-      <span class="muted topbar-user">{{ user.name }}</span>
-      <button class="button button-quiet" type="button" (click)="logout()">Sair</button>
+      <button mat-button class="user-menu-trigger" type="button"
+        [matMenuTriggerFor]="userMenu" aria-label="Menu do usuário">
+        <span class="avatar" aria-hidden="true">{{ user.name.slice(0, 1).toUpperCase() }}</span>
+        <span class="topbar-user">{{ user.name }}</span>
+        <mat-icon aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+            <path d="m7 10 5 5 5-5z" />
+          </svg>
+        </mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item type="button" (click)="logout()">Sair</button>
+      </mat-menu>
     </ng-container>
     <ng-template #guestActions>
-      <a class="button button-quiet" routerLink="/entrar">Entrar</a>
+      <a mat-button class="button button-quiet" routerLink="/entrar">Entrar</a>
     </ng-template>
   </div>
-</header>
+</mat-toolbar>
 
-<div class="workspace" [class.auth-workspace]="isAuthRoute">
-  <aside class="sidebar" aria-label="Navegação principal" *ngIf="!isAuthRoute">
-    <ng-container *ngIf="session.user() as user; else signedOut">
-      <div class="area-switch" aria-label="Alternar área">
-        <a
-          *ngIf="user.player"
-          routerLink="/jogador/visao-geral"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          >Jogador</a
-        >
-        <a
-          routerLink="/loja/dashboard"
-          routerLinkActive="active"
-          ariaCurrentWhenActive="page"
-          >Lojas</a
-        >
-      </div>
+<mat-sidenav-container class="workspace" [class.auth-workspace]="isAuthRoute"
+  [hasBackdrop]="isMobile()">
+  <mat-sidenav
+    *ngIf="!isAuthRoute"
+    id="main-navigation"
+    class="sidebar"
+    aria-label="Navegação principal"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="!isMobile() || mobileNavOpen()"
+    [fixedInViewport]="true"
+    [fixedTopGap]="isMobile() ? 64 : 74"
+    (closedStart)="mobileNavOpen.set(false)"
+  >
+    <div class="sidebar-inner">
+      <ng-container *ngIf="session.user() as user; else signedOut">
+        <div class="area-switch" aria-label="Alternar área">
+          <a
+            *ngIf="user.player"
+            routerLink="/jogador/visao-geral"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="mobileNavOpen.set(false)"
+            >Jogador</a
+          >
+          <a
+            routerLink="/loja/dashboard"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="mobileNavOpen.set(false)"
+            >Lojas</a
+          >
+        </div>
 
-      <label class="store-picker" *ngIf="isStoreArea && session.stores().length > 1">
-        <span>LOJA ATIVA</span>
-        <select [value]="session.activeStoreId()" (change)="selectStore($event)">
-          <option *ngFor="let store of session.stores()" [value]="store.id">
-            {{ store.name }}
-          </option>
-        </select>
-      </label>
+        <mat-form-field class="store-picker" appearance="outline"
+          *ngIf="isStoreArea && session.stores().length > 1">
+          <mat-label>Loja ativa</mat-label>
+          <mat-select [value]="session.activeStoreId()" (selectionChange)="selectStore($event.value)">
+            <mat-option *ngFor="let store of session.stores()" [value]="store.id">
+              {{ store.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
 
-      <p class="sidebar-label">
-        {{ isStoreArea ? 'PAINEL DA LOJA' : 'ESPAÇO DO JOGADOR' }}
-      </p>
-      <nav class="side-nav">
-        <a
-          *ngFor="let item of navigation"
-          [routerLink]="item.path"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: true }"
-        >
-          <span class="nav-icon" aria-hidden="true">{{ item.icon }}</span>
-          <span>{{ item.label }}</span>
+        <p class="sidebar-label">
+          {{ isStoreArea ? 'PAINEL DA LOJA' : 'ESPAÇO DO JOGADOR' }}
+        </p>
+        <mat-nav-list class="side-nav" aria-label="Seções">
+          <a
+            mat-list-item
+            *ngFor="let item of navigation"
+            [routerLink]="item.path"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: true }"
+            (click)="mobileNavOpen.set(false)"
+          >
+            <mat-icon matListItemIcon class="nav-icon" fontSet="navigation-symbol" aria-hidden="true">{{ item.icon }}</mat-icon>
+            <span matListItemTitle>{{ item.label }}</span>
+          </a>
+        </mat-nav-list>
+        <div class="sidebar-footer">
+          <mat-divider></mat-divider>
+          <div class="sidebar-user">
+            <span class="avatar">{{ user.name.slice(0, 1).toUpperCase() }}</span>
+            <span><strong>{{ user.name }}</strong><small>{{ user.email }}</small></span>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #signedOut>
+        <p class="sidebar-label">POKÉLEAGUE</p>
+        <a mat-flat-button class="button button-primary full-button" routerLink="/entrar">
+          Entrar na plataforma
         </a>
-      </nav>
-      <div class="sidebar-footer">
-        <span class="avatar">{{ user.name.slice(0, 1).toUpperCase() }}</span>
-        <span><strong>{{ user.name }}</strong><small>{{ user.email }}</small></span>
-      </div>
-    </ng-container>
-    <ng-template #signedOut>
-      <p class="sidebar-label">POKÉLEAGUE</p>
-      <a class="button button-primary full-button" routerLink="/entrar">
-        Entrar na plataforma
-      </a>
-    </ng-template>
-  </aside>
-
-  <main class="main-content" [class.auth-main]="isAuthRoute">
-    <div class="notice error-notice" *ngIf="session.message()" role="alert">
-      {{ session.message() }}
-      <button class="text-button" type="button" (click)="session.clearMessage()">
-        Fechar
-      </button>
+      </ng-template>
     </div>
-    <router-outlet></router-outlet>
-  </main>
-</div>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <main class="main-content" [class.auth-main]="isAuthRoute">
+      <div class="notice error-notice" *ngIf="session.message()" role="alert">
+        {{ session.message() }}
+        <button class="text-button" type="button" (click)="session.clearMessage()">
+          Fechar
+        </button>
+      </div>
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

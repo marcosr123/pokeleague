@@ -46,6 +46,69 @@ docker compose up -d --build
 
 The local Compose database uses the existing `pokeleague_data` volume. Do not remove that volume when troubleshooting unless you explicitly intend to destroy local database data.
 
+## Angular Material visual foundation
+
+The web app uses Angular and Angular Material/CDK 22.2.7. The global theme in
+`apps/web/src/_material-theme.scss` applies to the application and CDK overlays;
+`apps/web/src/styles.scss` still contains the legacy styles used by unmigrated
+screens. Do not remove them until their usages have been migrated.
+
+The dark theme uses the violet Material 3 palette, Inter/system fonts, density
+`-2`, and the PokéLeague surface, text, border, status and accent colors.
+Reusable CSS variables include `--page`, `--surface`, `--card`, `--text`,
+`--muted`, `--purple`, `--red`, `--space-1` through `--space-4`,
+`--space-6`, the `--radius-*` values and `--elevation-*` shadows. Material
+system and component tokens map to these values. The `--material-primary-gradient`
+uses darker violet stops so white button text remains legible; the legacy gradient
+is retained for screens not yet migrated.
+
+For new standalone screens, import only the Material modules used by the
+component:
+
+- Use `mat-flat-button` for the primary action, `mat-stroked-button` for
+  secondary actions and `mat-button` for low-emphasis actions. Use
+  `class="button button-primary"` on a flat button when the PokéLeague gradient
+  is appropriate. Keep disabled/loading states explicit.
+- Use `mat-form-field` with `appearance="outline"`, `mat-label`, `matInput`
+  and Reactive Forms. Associate errors through `mat-error`; do not rely on
+  placeholder text or color alone. Decorative icons need `aria-hidden="true"`.
+- Use `mat-card` for grouped content and the global card tokens for surface,
+  border, radius and elevation. Use spacing variables for layout rather than
+  adding a shared wrapper solely for presentation.
+- Put wide `mat-table` tables inside `.table-scroll` for horizontal scrolling
+  on narrow screens. Keep semantic table headers and accessible labels.
+- Use `MatDialog` for modal interactions; label dialogs, preserve focus trapping
+  and return focus to the trigger. Keep dialog content within the viewport.
+  Use `MatSnackBar` for brief feedback; persistent errors need visible text and
+  an appropriate `role="alert"`, and success/status updates use `role="status"`.
+
+Material handles hover, focus, disabled and error states through its tokens; keep
+visible keyboard focus, sufficient contrast and the default touch targets. Check
+at 320px width and with keyboard navigation, zoom and reduced-motion preferences.
+The existing login is the reference integration, not a requirement to duplicate
+its markup. See the [Angular Material guides](https://material.angular.dev/)
+for component APIs and theming.
+
+The authenticated shell is shared by player and store areas. Use its existing
+Material toolbar, navigation drawer and user menu rather than adding a second
+layout. The drawer is persistent above 700px and opens as a modal drawer on
+smaller screens; navigation closes it. Keep navigation filtered through the
+existing session permissions, mark the active route with `aria-current`, and
+keep the store picker bound to the active session store. Icons in the shell use
+local glyphs or inline SVG, so they do not depend on a remote icon font.
+
+Player routes load their shared page on demand. Player screens use Material
+cards, form fields, status chips and a horizontally scrollable registrations
+table. Tournament details use `MatDialog`; keep focus restoration and report
+registration errors inside the dialog. File uploads remain native file inputs
+with their existing validation and API handling.
+
+Store administration also loads on demand and shares the authenticated shell.
+Its existing forms use Material fields and slide toggles, and its tables use
+the same scrollable, labeled regions as player screens. Keep financial and
+administrative controls conditional on the existing store permissions, and
+retain visible status and error feedback when extending these screens.
+
 ## Migrations
 
 Review the Prisma schema and migration SQL before applying schema changes. `prisma migrate deploy` applies checked-in migrations without creating new migrations or resetting the database.

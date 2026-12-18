@@ -1,0 +1,47 @@
+mat-card.content-card, mat-card.tournament-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #172238, #141f34);
+}
+
+mat-card.hero-panel {
+  display: flex;
+  flex-direction: row;
+  background: radial-gradient(ellipse at 93% 4%, rgba(141, 112, 255, .2), transparent 41%),
+    linear-gradient(120deg, #17162f, #151d32 74%);
+}
+
+mat-card.stat-card {
+  display: grid;
+  background: linear-gradient(145deg, rgba(23, 34, 56, .98), rgba(19, 29, 48, .98));
+}
+
+mat-card.empty-state { display: grid; border: 1px dashed var(--line); background: transparent; }
+mat-card.toolbar-card { display: flex; flex-direction: row; background: var(--surface); }
+mat-card.table-card { padding: 0; }
+mat-card.tournament-card { padding: 18px; }
+mat-card.payment-row { display: grid; }
+mat-card.deck-row { display: flex; flex-direction: row; }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+form mat-form-field { width: 100%; }
+.compact-field { width: min(100%, 260px); }
+.participant-search { width: min(100%, 290px); }
+.table-scroll table { min-width: 720px; }
+.table-identity { display: grid; gap: 3px; }
+.reject-form, .review-history { grid-column: 1 / -1; }
+.export-card > button { margin-top: auto; }
+.member-search { display: flex; align-items: flex-start; gap: 12px; }
+.member-search mat-form-field { flex: 1; }
+.candidate-card { display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px; margin-bottom: 16px; }
+.candidate-card > div { display: grid; }
+.candidate-card mat-form-field, .member-role { width: 200px; }
+.member-role { margin-top: 16px; }
+
+@media (max-width: 700px) {
+  mat-card.hero-panel, mat-card.toolbar-card, mat-card.deck-row { flex-direction: column; align-items: stretch; }
+  .form-grid { grid-template-columns: 1fr; }
+  .compact-field, .participant-search { width: 100%; }
+  .member-search { flex-direction: column; align-items: stretch; }
+  .member-search mat-form-field { width: 100%; }
+  .payment-row .action-buttons { flex-wrap: wrap; }
+}

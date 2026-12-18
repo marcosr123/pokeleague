@@ -5,9 +5,19 @@ import {
   Component,
   DestroyRef,
   PLATFORM_ID,
+  TemplateRef,
+  ViewChild,
   inject,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
 import {
   FormBuilder,
   FormsModule,
@@ -44,7 +54,16 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
     ReactiveFormsModule,
     RouterLink,
     TournamentCardComponent,
+    MatButtonModule,
+    MatCardModule,
+    MatChipsModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatTableModule,
   ],
+  styleUrl: './player.page.scss',
   template: `
     <div class="page-heading">
       <div>
@@ -56,38 +75,38 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
 
     <div class="notice error-notice" *ngIf="error" role="alert">{{ error }}</div>
     <div class="notice" *ngIf="notice" role="status" aria-live="polite">{{ notice }}</div>
-    <article class="content-card" *ngIf="loading" role="status">Carregando dados da API...</article>
+    <mat-card appearance="outlined" class="content-card" *ngIf="loading" role="status">Carregando dados da API...</mat-card>
 
     <ng-container *ngIf="!loading">
       <ng-container *ngIf="view === 'overview'">
-        <section class="hero-panel player-hero">
+        <mat-card appearance="outlined" class="hero-panel player-hero">
           <div>
             <p class="eyebrow">BEM-VINDO</p>
             <h2>Olá, {{ profile?.firstName || session.user()?.name }} <span aria-hidden="true">✦</span></h2>
             <p>Encontre torneios, acompanhe suas inscrições e prepare sua próxima batalha.</p>
             <span class="pill purple" *ngIf="profile?.playId">PLAYER ID #{{ profile.playId }}</span>
           </div>
-          <a class="button button-primary" routerLink="/jogador/torneios">
+          <a mat-flat-button class="button button-primary" routerLink="/jogador/torneios">
             Explorar torneios <span aria-hidden="true">→</span>
           </a>
-        </section>
+        </mat-card>
 
         <section class="stats-grid player-stats" aria-label="Resumo do jogador">
-          <article class="stat-card">
+          <mat-card appearance="outlined" class="stat-card">
             <span>Inscrições ativas</span>
             <strong>{{ activeRegistrationCount | number: '2.0' }}</strong>
             <small>Reservadas, confirmadas ou na lista de espera</small>
-          </article>
-          <article class="stat-card">
+          </mat-card>
+          <mat-card appearance="outlined" class="stat-card">
             <span>Torneios concluídos</span>
             <strong>{{ completedTournamentCount | number: '2.0' }}</strong>
             <small>Com base no seu histórico de inscrições</small>
-          </article>
-          <article class="stat-card">
+          </mat-card>
+          <mat-card appearance="outlined" class="stat-card">
             <span>Pagamentos pendentes</span>
             <strong>{{ pendingPaymentCount | number: '2.0' }}</strong>
             <small>Inscrições aguardando pagamento ou análise</small>
-          </article>
+          </mat-card>
         </section>
 
         <div class="section-heading">
@@ -100,88 +119,103 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
             [tournament]="tournament"
             (details)="openDetails($event)"
           />
-          <article class="empty-state" *ngIf="upcomingTournaments.length === 0">
+          <mat-card appearance="outlined" class="empty-state" *ngIf="upcomingTournaments.length === 0">
             <h2>Nenhum próximo torneio disponível</h2>
             <p>Confira novamente mais tarde ou explore os eventos publicados.</p>
-          </article>
+          </mat-card>
         </div>
       </ng-container>
 
       <ng-container *ngIf="view === 'events'">
-        <section class="toolbar-card">
-          <label class="search-field">
-            <span aria-hidden="true">⌕</span>
-            <input [(ngModel)]="query" type="search" placeholder="Buscar torneio ou loja..." aria-label="Buscar torneio ou loja">
-          </label>
-          <div class="filter-group" aria-label="Filtrar torneios">
-            <button
-              *ngFor="let filter of filters"
-              class="button button-filter"
-              [class.selected]="statusFilter === filter"
-              type="button"
-              (click)="statusFilter = filter"
-            >{{ filter }}</button>
-          </div>
-        </section>
+        <mat-card appearance="outlined" class="toolbar-card">
+          <mat-form-field appearance="outline" class="tournament-search">
+            <mat-label>Buscar torneio ou loja</mat-label>
+            <input matInput [(ngModel)]="query" type="search">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="tournament-filter">
+            <mat-label>Filtrar torneios</mat-label>
+            <mat-select [(ngModel)]="statusFilter">
+              <mat-option *ngFor="let filter of filters" [value]="filter">{{ filter }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </mat-card>
         <div class="card-grid">
           <app-tournament-card
             *ngFor="let tournament of filteredTournaments"
             [tournament]="tournament"
             (details)="openDetails($event)"
           />
-          <article class="empty-state" *ngIf="filteredTournaments.length === 0">
+          <mat-card appearance="outlined" class="empty-state" *ngIf="filteredTournaments.length === 0">
             <span class="empty-icon" aria-hidden="true">⌕</span>
             <h2>Nenhum torneio encontrado</h2>
             <p>Tente ajustar a busca ou escolher outro filtro.</p>
-          </article>
+          </mat-card>
         </div>
       </ng-container>
 
       <ng-container *ngIf="view === 'registrations'">
-        <article class="content-card">
+        <mat-card appearance="outlined" class="content-card">
           <div class="section-heading compact-heading">
             <div><p class="eyebrow">SUA JORNADA</p><h2>Minhas inscrições</h2></div>
           </div>
-          <div class="registration-row" *ngFor="let registration of registrations">
-            <span class="event-icon" aria-hidden="true">♜</span>
-            <div class="registration-info">
-              <strong>{{ registration.tournament.name }}</strong>
-              <span>{{ registration.tournament.store.name }} · {{ registration.tournament.startsAt | date: 'dd MMM yyyy, HH:mm' }}</span>
-              <small *ngIf="registration.paymentDeadline">Prazo de pagamento: {{ registration.paymentDeadline | date: 'dd MMM yyyy, HH:mm' }}</small>
-            </div>
-            <span class="pill" [ngClass]="registrationStatusClass(registration.status)">
-              {{ registrationStatusLabel(registration.status) }}
-            </span>
-            <button
-              class="button button-secondary button-small"
-              *ngIf="canCancel(registration)"
-              type="button"
-              [disabled]="busy"
-              (click)="cancelRegistration(registration)"
-            >Cancelar</button>
+          <div class="table-scroll" *ngIf="registrations.length" tabindex="0"
+            role="region" aria-label="Tabela de inscrições com rolagem horizontal">
+            <table mat-table [dataSource]="registrations" aria-label="Minhas inscrições">
+              <ng-container matColumnDef="event">
+                <th mat-header-cell *matHeaderCellDef>Torneio</th>
+                <td mat-cell *matCellDef="let registration">
+                  <div class="registration-info">
+                    <strong>{{ registration.tournament.name }}</strong>
+                    <span>{{ registration.tournament.store.name }} · {{ registration.tournament.startsAt | date: 'dd MMM yyyy, HH:mm' }}</span>
+                    <small *ngIf="registration.paymentDeadline">Prazo de pagamento: {{ registration.paymentDeadline | date: 'dd MMM yyyy, HH:mm' }}</small>
+                  </div>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="status">
+                <th mat-header-cell *matHeaderCellDef>Status</th>
+                <td mat-cell *matCellDef="let registration">
+                  <mat-chip-set aria-label="Status da inscrição">
+                    <mat-chip [ngClass]="registrationStatusClass(registration.status)">
+                      {{ registrationStatusLabel(registration.status) }}
+                    </mat-chip>
+                  </mat-chip-set>
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>Ações</th>
+                <td mat-cell *matCellDef="let registration">
+                  <button mat-stroked-button *ngIf="canCancel(registration)" type="button"
+                    [disabled]="busy" (click)="cancelRegistration(registration)">Cancelar</button>
+                </td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="registrationColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: registrationColumns"></tr>
+            </table>
           </div>
           <p class="empty-copy" *ngIf="registrations.length === 0">Você ainda não possui inscrições.</p>
-        </article>
+        </mat-card>
       </ng-container>
 
       <ng-container *ngIf="view === 'payments'">
         <div class="stack-list">
-          <article class="content-card payment-player-card" *ngFor="let registration of paymentRegistrations">
+          <mat-card appearance="outlined" class="content-card payment-player-card" *ngFor="let registration of paymentRegistrations">
             <div class="section-heading compact-heading">
               <div>
                 <p class="eyebrow">{{ registration.tournament.store.name }}</p>
                 <h2>{{ registration.tournament.name }}</h2>
                 <span class="muted small">Valor: {{ registration.entryFeeCents / 100 | currency: 'BRL' }}</span>
               </div>
-              <span class="pill" [ngClass]="registrationStatusClass(registration.status)">
-                {{ registrationStatusLabel(registration.status) }}
-              </span>
+              <mat-chip-set aria-label="Status da inscrição">
+                <mat-chip [ngClass]="registrationStatusClass(registration.status)">
+                  {{ registrationStatusLabel(registration.status) }}
+                </mat-chip>
+              </mat-chip-set>
             </div>
             <p class="muted small" *ngIf="registration.paymentDeadline">
               Prazo de pagamento: {{ registration.paymentDeadline | date: 'dd MMM yyyy, HH:mm' }}
             </p>
             <button
-              class="button button-secondary button-small"
+              mat-stroked-button
               type="button"
               [disabled]="busy"
               (click)="loadPaymentInstructions(registration)"
@@ -199,6 +233,7 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
                 (change)="selectProofFile(registration.id, $event)">
             </label>
             <button
+              mat-flat-button
               class="button button-primary button-small"
               type="button"
               *ngIf="canUploadProof(registration)"
@@ -207,7 +242,9 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
             >{{ uploadingProofId === registration.id ? 'Enviando comprovante...' : 'Enviar comprovante' }}</button>
             <div class="payment-history" *ngFor="let payment of registration.payments">
               <div class="history-heading">
-                <span class="pill" [ngClass]="paymentStatusClass(payment.status)">{{ paymentStatusLabel(payment.status) }}</span>
+                <mat-chip-set aria-label="Status do pagamento">
+                  <mat-chip [ngClass]="paymentStatusClass(payment.status)">{{ paymentStatusLabel(payment.status) }}</mat-chip>
+                </mat-chip-set>
                 <span class="muted small">{{ payment.createdAt | date: 'dd MMM yyyy, HH:mm' }}</span>
               </div>
               <p class="error-copy" *ngIf="payment.rejectionReason">Motivo da rejeição: {{ payment.rejectionReason }}</p>
@@ -217,7 +254,7 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
                 <small class="muted">{{ review.createdAt | date: 'dd MMM yyyy, HH:mm' }}</small>
               </div>
               <button
-                class="text-link"
+                mat-button
                 type="button"
                 *ngIf="payment.proofOriginalName"
                 (click)="downloadPaymentProof(payment)"
@@ -226,25 +263,27 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
             <p class="empty-copy" *ngIf="registration.payments.length === 0">
               Nenhum comprovante enviado.
             </p>
-          </article>
-          <article class="empty-state" *ngIf="paymentRegistrations.length === 0">
+          </mat-card>
+          <mat-card appearance="outlined" class="empty-state" *ngIf="paymentRegistrations.length === 0">
             <h2>Nenhum pagamento pendente</h2>
             <p>Suas inscrições e pagamentos aparecerão aqui.</p>
-          </article>
+          </mat-card>
         </div>
       </ng-container>
 
       <ng-container *ngIf="view === 'decks'">
         <div class="stack-list">
-          <article class="content-card" *ngFor="let registration of deckRegistrations">
+          <mat-card appearance="outlined" class="content-card" *ngFor="let registration of deckRegistrations">
             <div class="section-heading compact-heading">
               <div>
                 <p class="eyebrow">{{ registration.tournament.store.name }}</p>
                 <h2>{{ registration.tournament.name }}</h2>
               </div>
-              <span class="pill" [ngClass]="registration.deckList ? 'success' : 'warning'">
-                {{ registration.deckList ? 'Enviada' : 'Pendente' }}
-              </span>
+              <mat-chip-set aria-label="Status da deck list">
+                <mat-chip [ngClass]="registration.deckList ? 'success' : 'warning'">
+                  {{ registration.deckList ? 'Enviada' : 'Pendente' }}
+                </mat-chip>
+              </mat-chip-set>
             </div>
             <p class="muted small" *ngIf="registration.tournament.deckListDeadline">
               Prazo: {{ registration.tournament.deckListDeadline | date: 'dd MMM yyyy, HH:mm' }}
@@ -255,6 +294,7 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
                 (change)="selectDeckFile(registration.id, $event)">
             </label>
             <button
+              mat-flat-button
               class="button button-primary button-small"
               type="button"
               [disabled]="busy || !deckFiles[registration.id]"
@@ -264,7 +304,7 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
               <div class="version-row" *ngFor="let version of deckList.versions">
                 <span><strong>Versão {{ version.version }}</strong> · {{ version.originalName }}</span>
                 <small class="muted">{{ version.createdAt | date: 'dd MMM yyyy, HH:mm' }} · {{ version.uploadedBy?.name || 'Autor não informado' }}</small>
-                <button class="text-link" type="button"
+                <button mat-button type="button"
                   (click)="downloadDeckVersion(registration.id, version.version, version.originalName)">
                   Baixar versão
                 </button>
@@ -272,21 +312,21 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
               <p class="empty-copy" *ngIf="deckList.versions.length === 0">Nenhuma versão foi enviada.</p>
             </div>
             <button
-              class="button button-secondary button-small"
+              mat-stroked-button
               type="button"
               *ngIf="registration.deckList && !deckLists[registration.id]"
               (click)="loadDeckList(registration)"
             >Carregar histórico de versões</button>
-          </article>
-          <article class="empty-state" *ngIf="deckRegistrations.length === 0">
+          </mat-card>
+          <mat-card appearance="outlined" class="empty-state" *ngIf="deckRegistrations.length === 0">
             <h2>Nenhuma deck list exigida</h2>
             <p>Inscreva-se em um torneio que solicite deck list para gerenciar seus arquivos aqui.</p>
-          </article>
+          </mat-card>
         </div>
       </ng-container>
 
       <ng-container *ngIf="view === 'profile'">
-        <article class="content-card profile-card" *ngIf="profile">
+        <mat-card appearance="outlined" class="content-card profile-card" *ngIf="profile">
           <div class="profile-heading">
             <span class="profile-avatar">{{ initials(profile.firstName + ' ' + profile.lastName) }}</span>
             <div>
@@ -297,34 +337,46 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
           </div>
           <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
             <div class="profile-fields">
-              <label class="form-field">Nome<input formControlName="firstName" required></label>
-              <label class="form-field">Sobrenome<input formControlName="lastName" required></label>
-              <label class="form-field">Ano de nascimento<input type="number" formControlName="birthYear" min="1900" max="2100" required></label>
-              <label class="form-field">Pokémon Player ID<input formControlName="playId"></label>
+              <mat-form-field appearance="outline">
+                <mat-label>Nome</mat-label>
+                <input matInput formControlName="firstName" required>
+                <mat-error *ngIf="profileForm.controls.firstName.hasError('required')">Informe o nome.</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Sobrenome</mat-label>
+                <input matInput formControlName="lastName" required>
+                <mat-error *ngIf="profileForm.controls.lastName.hasError('required')">Informe o sobrenome.</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Ano de nascimento</mat-label>
+                <input matInput type="number" formControlName="birthYear" min="1900" max="2100" required>
+                <mat-error>Informe um ano entre 1900 e 2100.</mat-error>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Pokémon Player ID</mat-label>
+                <input matInput formControlName="playId">
+              </mat-form-field>
             </div>
             <p class="muted small">O e-mail da conta não pode ser alterado por este endpoint.</p>
-            <button class="button button-primary" type="submit" [disabled]="profileForm.invalid || busy">
+            <button mat-flat-button class="button button-primary" type="submit" [disabled]="profileForm.invalid || busy">
               Salvar perfil
             </button>
           </form>
-        </article>
-        <article class="content-card" *ngIf="!profile">
+        </mat-card>
+        <mat-card appearance="outlined" class="content-card" *ngIf="!profile">
           <p>Não foi possível carregar o perfil do jogador.</p>
-          <button class="button button-secondary" type="button" (click)="loadProfile()">Tentar novamente</button>
-        </article>
+          <button mat-stroked-button type="button" (click)="loadProfile()">Tentar novamente</button>
+        </mat-card>
       </ng-container>
     </ng-container>
 
-    <div class="modal-backdrop" *ngIf="selectedTournament as tournament"
-      role="presentation" tabindex="-1"
-      (click)="closeDetails()" (keydown.escape)="closeDetails()">
-      <section class="dialog-card" role="dialog" aria-modal="true"
-        [attr.aria-label]="'Detalhes: ' + tournament.name"
-        (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">
-        <div class="dialog-heading">
-          <div><p class="eyebrow">DETALHES DO EVENTO</p><h2>{{ tournament.name }}</h2></div>
-          <button class="icon-button" type="button" aria-label="Fechar" (click)="closeDetails()">×</button>
-        </div>
+    <ng-template #tournamentDialog let-tournament>
+      <div class="dialog-heading player-dialog-heading">
+        <div><p class="eyebrow">DETALHES DO EVENTO</p><h2 mat-dialog-title>{{ tournament.name }}</h2></div>
+        <button mat-icon-button type="button" aria-label="Fechar" (click)="closeDetails()"><span aria-hidden="true">×</span></button>
+      </div>
+      <mat-dialog-content>
+        <p class="notice error-notice" *ngIf="error" role="alert">{{ error }}</p>
         <p class="muted">{{ tournament.store.name }} · {{ tournament.startsAt | date: 'dd MMM yyyy, HH:mm' }}</p>
         <p>{{ tournament.description || 'Sem descrição informada.' }}</p>
         <dl class="detail-list">
@@ -334,14 +386,16 @@ type TournamentFilter = 'Todos' | 'Inscrições abertas' | 'Poucas vagas';
           <div><dt>Vagas restantes</dt><dd>{{ remainingSeats(tournament) }}</dd></div>
           <div><dt>Status</dt><dd>{{ tournamentStatusLabel(tournament) }}</dd></div>
         </dl>
-        <button
+      </mat-dialog-content>
+      <mat-dialog-actions>
+        <button mat-flat-button
           class="button button-primary full-button"
           type="button"
           [disabled]="busy || !isRegistrationOpen(tournament) || isRegistered(tournament)"
           (click)="register(tournament)"
         >{{ isRegistered(tournament) ? 'Você já está inscrito' : (isRegistrationOpen(tournament) ? 'Confirmar inscrição' : 'Inscrições indisponíveis') }}</button>
-      </section>
-    </div>
+      </mat-dialog-actions>
+    </ng-template>
   `,
 })
 export class PlayerPage {
@@ -355,9 +409,14 @@ export class PlayerPage {
   private readonly registrationsApi = inject(RegistrationsApiService);
   private readonly paymentsApi = inject(PaymentsApiService);
   private readonly deckListsApi = inject(DeckListsApiService);
+  private readonly dialog = inject(MatDialog);
+  private dialogRef: MatDialogRef<unknown> | null = null;
+  @ViewChild('tournamentDialog', { static: true })
+  private tournamentDialog!: TemplateRef<{ $implicit: Tournament }>;
   readonly session = inject(SessionService);
 
   readonly filters: TournamentFilter[] = ['Todos', 'Inscrições abertas', 'Poucas vagas'];
+  readonly registrationColumns = ['event', 'status', 'actions'];
   readonly profileForm = this.formBuilder.nonNullable.group({
     firstName: ['', Validators.required],
     lastName: ['', Validators.required],
@@ -384,6 +443,7 @@ export class PlayerPage {
   deckLists: Record<string, DeckList | undefined> = {};
 
   constructor() {
+    this.destroyRef.onDestroy(() => this.dialogRef?.close());
     this.route.data
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((data) => {
@@ -461,11 +521,27 @@ export class PlayerPage {
   }
 
   openDetails(tournament: Tournament): void {
+    if (this.dialogRef) return;
     this.selectedTournament = tournament;
+    const dialogRef = this.dialog.open(this.tournamentDialog, {
+      data: tournament,
+      ariaLabel: `Detalhes: ${tournament.name}`,
+      ariaModal: true,
+      maxWidth: 'min(490px, calc(100vw - 32px))',
+    });
+    this.dialogRef = dialogRef;
+    dialogRef.afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      if (this.dialogRef === dialogRef) {
+        this.dialogRef = null;
+        this.selectedTournament = null;
+        this.changeDetector.markForCheck();
+      }
+    });
   }
 
   closeDetails(): void {
     this.selectedTournament = null;
+    this.dialogRef?.close();
   }
 
   isRegistered(tournament: Tournament): boolean {
@@ -485,7 +561,7 @@ export class PlayerPage {
     this.error = '';
     try {
       await firstValueFrom(this.registrationsApi.create(tournament.id));
-      this.selectedTournament = null;
+      this.closeDetails();
       this.notice = 'Inscrição criada. Confira o prazo e as instruções de pagamento.';
       await this.loadRegistrations();
       await this.loadTournaments();

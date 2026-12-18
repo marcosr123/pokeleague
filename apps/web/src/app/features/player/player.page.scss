@@ -1,0 +1,43 @@
+mat-card.content-card {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #172238, #141f34);
+}
+
+mat-card.hero-panel {
+  display: flex;
+  flex-direction: row;
+  background: radial-gradient(ellipse at 93% 4%, rgba(141, 112, 255, .2), transparent 41%),
+    linear-gradient(120deg, #17162f, #151d32 74%);
+}
+
+mat-card.stat-card {
+  display: grid;
+  background: linear-gradient(145deg, rgba(23, 34, 56, .98), rgba(19, 29, 48, .98));
+}
+
+mat-card.empty-state {
+  display: grid;
+  border: 1px dashed var(--line);
+  background: transparent;
+}
+
+mat-card.toolbar-card {
+  display: flex;
+  flex-direction: row;
+  background: var(--surface);
+}
+
+.tournament-search { flex: 1 1 290px; }
+.tournament-filter { flex: 0 1 240px; }
+.registration-info { min-width: 230px; padding: 8px 0; }
+.registration-info span, .registration-info small { color: var(--muted); }
+.table-scroll table { min-width: 600px; }
+.profile-fields mat-form-field { width: 100%; }
+.player-dialog-heading { padding: 20px 24px 0; }
+.player-dialog-heading h2 { padding: 0; }
+mat-dialog-actions { padding: 8px 24px 24px; }
+
+@media (max-width: 700px) {
+  mat-card.hero-panel, mat-card.toolbar-card { flex-direction: column; }
+  .tournament-search, .tournament-filter { width: 100%; flex: auto; }
+}

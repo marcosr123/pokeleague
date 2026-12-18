@@ -1,0 +1,125 @@
+@use '@angular/cdk' as cdk;
+@use '@angular/material' as mat;
+
+@include cdk.overlay();
+
+:root {
+  color-scheme: dark;
+  --page: #0b1020;
+  --surface: #11182b;
+  --card: #172238;
+  --card-raised: #1b2942;
+  --line: #293653;
+  --text: #f3f5ff;
+  --muted: #9aa8c2;
+  --subtle: #71809c;
+  --field-outline: var(--subtle);
+  --purple: #a28aff;
+  --purple-strong: #8d70ff;
+  --purple-wash: #211a45;
+  --green: #70e0b3;
+  --green-wash: #16392f;
+  --yellow: #f5c96a;
+  --yellow-wash: #3b3020;
+  --red: #ff8e9b;
+  --font-ui: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --radius-control: 9px;
+  --radius-card: 13px;
+  --radius-dialog: 15px;
+  --elevation-card: 0 2px 8px rgba(0, 0, 0, .2);
+  --elevation-dialog: 0 22px 80px rgba(0, 0, 0, .4);
+  --primary-gradient: linear-gradient(135deg, #9b7eff, #795be9);
+  --material-primary-gradient: linear-gradient(135deg, #7656e0, #6745cc);
+  --primary-shadow: 0 8px 22px rgba(109, 81, 219, .18);
+
+  @include mat.theme((
+    color: (primary: mat.$violet-palette, theme-type: dark),
+    typography: (plain-family: (Inter, ui-sans-serif, system-ui, sans-serif)),
+    density: -2,
+  ));
+  @include mat.theme-overrides((
+    primary: var(--purple),
+    on-primary: #1b1234,
+    primary-container: var(--purple-wash),
+    on-primary-container: #e2d9ff,
+    surface: var(--surface),
+    surface-container-low: var(--surface),
+    surface-container: var(--card),
+    surface-container-high: var(--card-raised),
+    surface-container-highest: var(--card-raised),
+    on-surface: var(--text),
+    on-surface-variant: var(--muted),
+    outline: var(--line),
+    outline-variant: var(--line),
+    error: var(--red),
+    on-error: #49000c,
+    error-container: #65212d,
+    on-error-container: #ffdadc,
+    inverse-surface: var(--card-raised),
+    inverse-on-surface: var(--text),
+    inverse-primary: var(--purple),
+  ));
+  @include mat.form-field-overrides((
+    outlined-container-shape: var(--radius-control),
+    outlined-outline-color: var(--field-outline),
+    outlined-hover-outline-color: var(--muted),
+    outlined-focus-outline-color: var(--purple),
+    outlined-focus-label-text-color: var(--purple),
+    outlined-input-text-color: var(--text),
+    outlined-input-text-placeholder-color: var(--muted),
+    outlined-error-outline-color: var(--red),
+    outlined-error-focus-outline-color: var(--red),
+    error-text-color: var(--red),
+    leading-icon-color: var(--muted),
+  ));
+  @include mat.button-overrides((
+    filled-container-shape: var(--radius-control),
+    outlined-container-shape: var(--radius-control),
+    outlined-outline-color: var(--field-outline),
+    text-container-shape: var(--radius-control),
+    protected-container-shape: var(--radius-control),
+    tonal-container-shape: var(--radius-control),
+  ));
+  @include mat.card-overrides((
+    elevated-container-shape: var(--radius-card),
+    filled-container-shape: var(--radius-card),
+    outlined-container-shape: var(--radius-card),
+    outlined-outline-color: var(--line),
+    elevated-container-elevation: var(--elevation-card),
+  ));
+  @include mat.table-overrides((
+    background-color: var(--card),
+    header-headline-color: var(--muted),
+    row-item-label-text-color: var(--text),
+    row-item-outline-color: var(--line),
+  ));
+  @include mat.dialog-overrides((
+    container-color: var(--card),
+    container-shape: var(--radius-dialog),
+    container-elevation-shadow: var(--elevation-dialog),
+    container-small-max-width: calc(100vw - 32px),
+  ));
+  @include mat.snack-bar-overrides((
+    container-color: var(--card-raised),
+    supporting-text-color: var(--text),
+    button-color: var(--purple),
+    container-shape: var(--radius-control),
+  ));
+}
+
+.mat-mdc-chip.success {
+  --mat-chip-elevated-container-color: var(--green-wash);
+  --mat-chip-label-text-color: var(--green);
+  --mat-chip-outline-color: var(--green-wash);
+}
+
+.mat-mdc-chip.warning {
+  --mat-chip-elevated-container-color: var(--yellow-wash);
+  --mat-chip-label-text-color: var(--yellow);
+  --mat-chip-outline-color: var(--yellow-wash);
+}

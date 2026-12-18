@@ -1,17 +1,22 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatChipsModule } from '@angular/material/chips';
 import { Tournament } from '../core/api/api.models';
 
 @Component({
   selector: 'app-tournament-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatButtonModule, MatCardModule, MatChipsModule],
   template: `
-    <article class="card tournament-card">
+    <mat-card appearance="outlined" class="card tournament-card">
       <div class="card-topline">
-        <span class="pill" [class.warning]="isFewSeats" [class.success]="!isFewSeats">
-          {{ isFewSeats ? 'Poucas vagas' : (isOpen ? 'Inscrições abertas' : statusLabel) }}
-        </span>
+        <mat-chip-set aria-label="Status do torneio">
+          <mat-chip [class.warning]="isFewSeats" [class.success]="!isFewSeats">
+            {{ isFewSeats ? 'Poucas vagas' : (isOpen ? 'Inscrições abertas' : statusLabel) }}
+          </mat-chip>
+        </mat-chip-set>
         <span class="muted small">{{ tournament.startsAt | date: 'dd MMM, yyyy' }}</span>
       </div>
       <h3>{{ tournament.name }}</h3>
@@ -30,17 +35,21 @@ import { Tournament } from '../core/api/api.models';
         [attr.aria-valuenow]="occupancy"
         aria-valuemin="0"
         aria-valuemax="100"
+        aria-label="Ocupação do torneio"
       >
         <span [style.width.%]="occupancy"></span>
       </div>
       <div class="card-meta">
         <span class="muted small">{{ remaining }} vagas restantes</span>
-        <button class="button button-small" type="button" (click)="details.emit(tournament)">
+        <button mat-button class="button-small" type="button" (click)="details.emit(tournament)">
           Detalhes
         </button>
       </div>
-    </article>
+    </mat-card>
   `,
+  styles: [`
+    mat-card.tournament-card { padding: 18px; border: 1px solid var(--line); background: linear-gradient(150deg, #172238, #141f34); }
+  `],
 })
 export class TournamentCardComponent {
   @Input({ required: true }) tournament!: Tournament;
